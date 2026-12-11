@@ -58,3 +58,42 @@ JOIN siap c ON c.Cveestado = p.Cveestado AND c.Cvempio = p.Cvempio AND c.Cveddr 
            AND c.Nomespecie = 'Porcino' AND c.Nomproducto = 'Carne'
 WHERE p.Nomddr IN ('Mérida', 'Tuxtla Gutiérrez', 'Villa Flores')
 GROUP BY 1, 2 ORDER BY 4 DESC;
+
+-- ============ VARIABLES NUEVAS: crecimiento, competencia y flete ============
+
+-- Cifra 9. Crecimiento anual 2020–2023 por DDR del Sureste (Valladolid 6.1%, Mérida 2.1%, Tuxtla Gutiérrez 7.1%)
+SELECT ddr, t2020, t2023, ROUND(100 * (POWER(t2023 / t2020, 1.0 / 3) - 1), 1) AS crecimiento_pct
+FROM read_csv('data/siap_porcino_ddr_2020_2024.csv')
+WHERE cve_ent IN (4, 7, 23, 27, 31) ORDER BY t2023 DESC LIMIT 10;
+
+-- Cifra 10. Saltos de registro: Mérida 127,702 → 193,247 t (2023 → 2024) y Tuxtla Gutiérrez 8,021 → 55,636 t (2024 → 2025)
+SELECT h.ddr, h.t2023, h.t2024, ROUND(SUM(s.Volumen), 1) AS t2025
+FROM read_csv('data/siap_porcino_ddr_2020_2024.csv') h
+JOIN siap s ON s.Cveestado = h.cve_ent AND s.Cveddr = h.cve_ddr
+           AND s.Nomespecie = 'Porcino' AND s.Nomproducto = 'Ganado en Pie'
+WHERE h.ddr IN ('Mérida', 'Tuxtla Gutiérrez', 'Valladolid') GROUP BY ALL;
+
+-- Cifra 11. Fábricas de alimento para animales (DENUE, SCIAN 311110) por estado del Sureste
+--           Yucatán 21, Chiapas 14, Campeche 3, Tabasco 2, Quintana Roo 1
+SELECT cve_ent, COUNT(*) AS fabricas, SUM(empleados_estimados) AS empleados_estimados
+FROM read_csv('data/denue_alimentos_animales_sureste.csv')
+WHERE cve_ent IN (4, 7, 23, 27, 31) GROUP BY 1 ORDER BY 2 DESC;
+
+-- Cifra 12. Grupo Porcícola Mexicano (Kekén) tiene 4 plantas de alimento registradas en Yucatán
+SELECT municipio, personal, empresa FROM read_csv('data/denue_alimentos_animales_sureste.csv')
+WHERE empresa LIKE '%PORCICOLA MEXICANO%';
+
+-- Cifra 13. Ningún municipio del DDR Valladolid tiene fábricas de alimento registradas
+--           (el DDR Mérida tiene 19, y la app cuenta 18 porque una es PROVI, la planta de la empresa)
+WITH mun_ddr AS (SELECT DISTINCT Cveestado AS cve_ent, Cvempio AS cve_mun, Nomddr AS ddr FROM siap)
+SELECT m.ddr, COUNT(f.municipio) AS fabricas
+FROM mun_ddr m LEFT JOIN read_csv('data/denue_alimentos_animales_sureste.csv') f
+  ON f.cve_ent = m.cve_ent AND f.cve_mun = m.cve_mun
+WHERE m.cve_ent = 31 GROUP BY 1 ORDER BY 2 DESC;
+
+-- Cifra 15. PROVI: el registro del DENUE de la planta de la empresa (no se cuenta como competencia)
+SELECT municipio, personal, empresa, lat, lon FROM read_csv('data/denue_alimentos_animales_sureste.csv')
+WHERE empresa LIKE '%AVEPECUARIOS%';
+
+-- Cifra 14. Flete: costo por t-km = 20.1 MXN/km (CANACAR 2025) × 2 (regreso vacío) / 30 t ≈ 1.34 → se usa 1.35
+SELECT ROUND(20.1 * 2 / 30, 2) AS mxn_por_t_km;

@@ -1,97 +1,103 @@
 # Guía de la presentación: 7 minutos + 3 de preguntas
 
-Todo se presenta **con la app abierta en vivo**. Cada cifra sale de la app o de `consultas_verificacion.sql`
-(el número entre corchetes indica qué consulta la respalda).
-Reparto sugerido: cada integrante habla unos 2 minutos y 20 segundos, pero **los tres deben saberse todo**.
+Todo se presenta **con la app abierta en vivo**: https://alimento-porcino-sureste.streamlit.app
+Cada cifra sale de la app o de `consultas_verificacion.sql` (el número entre corchetes es la consulta que la respalda).
+Reparto sugerido: unos 2 minutos y 20 segundos por integrante, pero **los tres deben saberse todo**.
 
 ---
 
 ## 1. La pregunta y el criterio · 1 min · Juan José
-*Pantalla: el título y el recuadro verde de la app.*
+*Pantalla: título y recuadro verde.*
 
-- "Somos una empresa de alimento balanceado para cerdos. La decisión es **dónde concentrar la fuerza de ventas
-  en el Sureste**: Yucatán, Campeche, Quintana Roo, Tabasco y Chiapas."
-- "Nuestro criterio es **maximizar ventas potenciales**. Lo medimos como las toneladas de alimento que consume
-  la producción porcina de cada zona, quitando la parte que está cautiva porque ya tiene su propio alimento."
-- "Decidimos por **Distrito de Desarrollo Rural (DDR)** y no por municipio, porque así se organiza una ruta de
-  venta y de reparto."
+- "Somos PROVI, empresa de alimento balanceado para cerdos con planta en Emiliano Zapata Oriente, Mérida. La decisión
+  es **a qué zona del Sureste dirigimos el siguiente esfuerzo de ventas**."
+- "Decidimos por **Distrito de Desarrollo Rural (DDR)**, porque así se arma una ruta de venta y reparto."
+- "Nuestro criterio es **maximizar ventas rentables**. No basta con el mercado más grande: también importa si crece,
+  cuánta competencia hay y cuánto nos cuesta el flete. Por eso usamos un **puntaje con 4 variables**, y los pesos se
+  pueden mover en la app."
 
-## 2. La evidencia: tres datos con fuente · 2 min · Jenaro
-*Pantalla: los números clave, luego las pestañas Mapa y Ranking.*
+## 2. La evidencia: una cifra por variable · 2 min · Jenaro
+*Pantalla: pestañas Puntaje, Crecimiento, Competencia y Mapa.*
 
-1. **El Sureste produjo 439,700 t de cerdo en pie en 2025, y Yucatán aporta 304,107 t** [1, 2].
-   Fuente: SIAP, cierre pecuario 2025, cifras definitivas por municipio.
-2. **El DDR Mérida concentra el 45% de esa producción: 199,238 t en 52 municipios, 1.85 millones de cerdos** [3, 8].
-   El segundo lugar, el DDR Tuxtla Gutiérrez (Chiapas), tiene 55,636 t.
-3. **Con una conversión de 2.8 kg de alimento por kg de cerdo, el Sureste consume ≈ 1.23 millones de t de
-   alimento al año, de las que 557,867 t están en el DDR Mérida** [4].
-   El 2.8 está dentro del rango de 2.76 a 2.89 que reportan granjas mexicanas (BM Editores). Muevan el control
-   en vivo para mostrar que es un supuesto.
+1. **Mercado:** el DDR Valladolid produce 51,626 t de cerdo en pie, ≈ 144,554 t de alimento al año con
+   conversión de 2.8 [Cifra 3 y 4]. Fuente: SIAP, cierre 2025.
+2. **Crecimiento:** Valladolid creció **6.1% anual entre 2020 y 2023**, el triple que Mérida (2.1%) [Cifra 9].
+   Fuente: SIAP, cierres 2020–2023.
+3. **Competencia:** sin contar nuestra planta, el DENUE registra **18 fábricas de alimento en el DDR Mérida y ninguna
+   en el DDR Valladolid** [Cifra 13]. Cuatro de las de Mérida son de Grupo Porcícola Mexicano (Kekén) [Cifra 12].
+4. **Flete:** Valladolid queda a ≈ 121 km por carretera: ≈ $164 por tonelada con 1.35 MXN por t-km; Mérida, a ≈ $71 [Cifra 14].
 
-*Dato de apoyo:* 42 de 259 municipios suman el 80% del mercado (pestaña Ranking). El mercado está muy concentrado.
+*En el Mapa:* las ✕ son fábricas de alimento. Se ven amontonadas alrededor de Mérida, y Valladolid está limpio.
 
 ## 3. La recomendación y a quién beneficia · 1 min · Raúl
-*Pantalla: recuadro verde y número "Venta potencial zona #1".*
+*Pantalla: recuadro verde y números clave.*
 
-- "Recomendamos **concentrar la fuerza de ventas en el DDR Mérida** y **abrir un segundo frente en el centro de
-  Chiapas** (DDR Tuxtla Gutiérrez y Villa Flores)."
-- "¿A quién beneficia? A la empresa: con 10% de participación en el DDR Mérida serían ≈ 55,800 t al año. Y a los
-  productores de 52 municipios de Yucatán y 29 de Chiapas, que producen 1.85 millones y 722 mil cerdos al año
-  respectivamente [8]. Ellos tendrían un proveedor más cerca."
+- "Recomendamos **dirigir el siguiente esfuerzo de ventas al DDR Valladolid**, y **defender Mérida** con los
+  clientes actuales."
+- "Con 10% de participación serían ≈ 14,500 t al año de venta nueva."
+- "¿A quién beneficia? A la empresa, con un mercado que crece y sin competidores locales. Y a los productores de los
+  15 municipios del DDR Valladolid, que tendrían un proveedor más cerca que los de Mérida."
 
 ## 4. Alternativas descartadas · 1 min · Juan José
-- **Todo Yucatán como un solo bloque:** es demasiado grande para una sola ruta; el DDR Mérida solo ya es el 45% del Sureste.
-- **DDR Valladolid o Ticul como segundo frente:** son casi del mismo tamaño que Tuxtla (≈ 51 mil t cada uno), pero
-  están en Yucatán. Comparten el mismo riesgo de mercado cautivo. **Chiapas diversifica ese riesgo.**
-- **Jiquipilas, Chiapas, por sí solo:** es el municipio #1 (34,524 t) [7], pero un solo municipio puede ser
-  un solo cliente grande. Es mejor la zona completa.
-- **Campeche, Tabasco y Quintana Roo:** juntos suman 36,400 t, menos que el DDR Tuxtla solo [2].
+*Pantalla: pestaña Puntaje (tabla).*
+
+- **DDR Mérida:** es el mercado más grande (≈ 558 mil t) y casi empata con Valladolid en el escenario base (66.1 contra
+  65.6 puntos). Pero tiene 18 fábricas competidoras, entre ellas las 4 de Kekén, y cae al 3.er lugar con mercado
+  cautivo. Ahí conviene defender, no crecer.
+- **DDR Tuxtla Gutiérrez (Chiapas):** crece rápido, pero está a ≈ 830 km (flete ≈ $1,100/t) y su producción
+  de 2025 viene de un salto de registro: de 8 mil t en 2024 a 56 mil en 2025 [Cifra 10].
+- **DDR Ticul:** está cerca y es buen mercado, pero es más chico que Valladolid y tiene competencia en Muna.
+- **Tabasco y Campeche:** son mercados chicos y lejanos.
 
 ## 5. Limitaciones y el dato que pediríamos · 1.5 min · Jenaro y Raúl
-*Pantalla: pestaña Sensibilidad. Muevan el control "% cautivo en Yucatán" a 80% en vivo.*
+*Pantalla: pestaña Sensibilidad. Muevan en vivo el año base a 2023 y el % cautivo de Yucatán a 70%.*
 
-- **La más importante: el mercado cautivo.** En Yucatán, mucha producción es de integradoras que fabrican su propio
-  alimento o se lo venden a sus aparceros. El SIAP no lo separa. **Si más del 72% del DDR Mérida es cautivo, la
-  zona #1 pasa a ser Tuxtla Gutiérrez** [5]. Por eso proponemos Chiapas como segundo frente.
-- **Toneladas no son clientes:** no sabemos cuántas granjas hay ni de qué tamaño.
-- **Lugar de registro:** la producción se reporta por municipio y puede no ser donde se entrega el alimento.
-- **Dato que pediríamos:** el número de unidades de producción porcina por municipio y su tamaño (Censo
-  Agropecuario 2022, INEGI), y qué parte de la producción de cada zona está integrada.
+- **Mercado cautivo.** Parte de Yucatán es de integradoras con alimento propio; el DENUE lo confirma con las 4 plantas
+  de Kekén. El SIAP no dice cuánto. **Valladolid nunca baja del 2.º lugar aunque pongamos 70% cautivo.** Ojo: en
+  Valladolid están Yaxcabá y Cantamayec, municipios con mucha producción que podrían ser granjas integradas.
+- **Saltos en el SIAP.** Yucatán sube 46% en 2024 y Chiapas se multiplica en 2025. Son cambios de registro; por eso
+  ofrecemos el año base 2023 y medimos el crecimiento 2020–2023.
+- **La competencia se mide donde está la fábrica**, no hasta dónde reparte. Las fábricas de Mérida también venden en Valladolid.
+- **Dato que pediríamos:** cuántas granjas hay por municipio y de qué tamaño (Censo Agropecuario 2022), y cuáles
+  están integradas. Con eso sabríamos cuántos clientes reales hay en Valladolid.
 
-**Cierre (10 segundos):** "Con datos públicos, el mercado más grande está en el DDR Mérida. Lo que no sabemos es
-cuánto de ese mercado está abierto. Por eso la app deja mover ese supuesto, y por eso abrimos Chiapas como segundo frente."
+**Cierre (10 s):** "El mercado más grande no es el mejor para crecer. Valladolid tiene tamaño, crece, no tiene
+competencia local y está a hora y media de nuestra planta."
 
 ---
 
 ## Preguntas probables y cómo responderlas
 
-**¿De dónde salen los datos y de qué fecha son?**
-SIAP, Secretaría de Agricultura: cierre de producción pecuaria 2025, nivel municipal, cifras definitivas. Son datos
-abiertos. El archivo original está sin cambios en `data/` y la app lo consulta directo.
+**¿Por qué no Mérida si es el mercado más grande?**
+En el escenario base casi empatan (66.1 contra 65.6), así que no decidimos por un solo escenario. Mérida es el más
+competido (18 fábricas, 4 de Kekén) y cae al 3.er lugar si el 70% de Yucatán es cautivo; Valladolid nunca baja del 2.º. Ahí defendemos a los clientes
+actuales; el crecimiento lo buscamos donde no hay competidores.
 
-**¿Cómo calculan el alimento?**
-Toneladas de cerdo en pie × conversión alimenticia × (1 − % cautivo). La conversión incluye a las cerdas y los
-lechones, no solo la engorda.
+**¿Cómo se calcula el puntaje?**
+Cada variable se califica de 0 a 100 frente a las demás zonas: el mercado en proporción a la zona más grande, y
+crecimiento, competencia y cercanía de la peor a la mejor. Luego se promedian con los pesos 40/20/20/20, que se
+pueden mover en la app.
 
-**¿Por qué 2.8?**
-Granjas mexicanas reportan de 2.76 a 2.89 (BM Editores). Usamos 2.8. Cambiarlo mueve las toneladas, pero **no
-cambia el orden de las zonas**, porque multiplica a todas por igual.
+**¿Y si cambian los pesos?**
+Muévanlos en vivo. Si el tamaño del mercado pesa 70% o más, gana Mérida y Valladolid queda segundo. Eso
+equivale a decidir solo por tamaño e ignorar la competencia y el flete, que es justo lo que queremos evitar.
 
-**¿Qué pasa si casi toda la producción de Yucatán es de una integradora?**
-Esa es nuestra limitación principal. Arriba del 72% cautivo, la zona #1 es Tuxtla Gutiérrez. Lo mostramos en la
-pestaña Sensibilidad. Por eso recomendamos Chiapas como segundo frente: protege a la empresa en ese escenario.
+**¿Por qué crecimiento 2020–2023 y no hasta 2025?**
+Porque en 2024 y 2025 hay saltos de registro: municipios que pasan de decenas a miles de toneladas en un año. Eso no
+es crecimiento; la pestaña Crecimiento lo muestra.
 
-**¿Por qué no incluyeron Veracruz?**
-Definimos Sureste como los 5 estados de la región. Veracruz y Oaxaca se pueden agregar en la app con el selector
-de estados. Con Veracruz, el mercado total sube a casi 2 millones de t, pero la zona #1 sigue siendo el DDR Mérida.
+**¿De dónde sale el flete?**
+CANACAR reporta 20.1 pesos por km de tractocamión en 2025. Con 30 t por viaje y regreso vacío salen ≈ 1.35 pesos por
+tonelada-km. La distancia es la línea recta × 1.3, y el valor se puede cambiar en la app.
+
+**¿Qué es el DENUE y por qué no muestran todos los nombres?**
+Es el directorio de establecimientos del INEGI. Usamos la clase 311110, fábricas de alimento para animales. Solo
+mostramos nombres de empresas con 51 empleados o más, porque los negocios chicos pueden llevar nombre de persona.
+
+**¿Por qué hay una fábrica junto a su planta?**
+Es nuestra planta: PROVI (Proveedora de Alimentos Avepecuarios) está registrada en el DENUE. No la contamos como
+competencia; la casilla "No contar mi planta como competencia" lo controla [Cifra 15].
 
 **¿Verificaron las cifras?**
-Sí. Están en `consultas_verificacion.sql` y en la pestaña Verificación, que corre las consultas en vivo. Al
-verificar encontramos que Calakmul, Escárcega y Ocosingo aparecen en dos DDR. Corregimos el cruce para no contarlos doble.
-
-**¿Hay datos personales?**
-No. Son totales por municipio publicados por el gobierno.
-
-**¿Cuánto vale ese mercado en pesos?**
-Depende del precio de lista de la empresa. Hay un campo en la barra lateral: si se captura el precio por tonelada,
-la app convierte la venta potencial a pesos.
+Sí: están en `consultas_verificacion.sql` y en la pestaña Verificación, que corre las consultas en vivo. Al verificar
+corregimos dos cosas: municipios que aparecían en dos distritos y los saltos de registro del SIAP.

@@ -4,15 +4,17 @@ Proyecto final de Big Data, Universidad Marista de Mérida.
 Equipo: Juan José Molina, Jenaro Medina y Raúl Sandoval.
 
 ## La pregunta
-¿En qué zonas del Sureste (Yucatán, Campeche, Quintana Roo, Tabasco y Chiapas) debe concentrar su fuerza de
-ventas una empresa de alimentos balanceados para cerdos?
-**Criterio:** maximizar las ventas potenciales, es decir, las toneladas de alimento que consume la producción
-porcina de cada zona y que no está cautiva de integradoras que fabrican su propio alimento.
+¿A qué Distrito de Desarrollo Rural (DDR) del Sureste (Yucatán, Campeche, Quintana Roo, Tabasco y Chiapas) debe
+dirigir su siguiente esfuerzo de ventas una empresa de alimentos balanceados para cerdos con planta en
+Emiliano Zapata Oriente, Mérida (PROVI)?
+**Criterio:** maximizar las ventas rentables con un puntaje que combina cuatro variables: tamaño del mercado,
+crecimiento, competencia y cercanía a la planta (flete). Los pesos se ajustan en la app.
 
 ## Recomendación
-Concentrar la fuerza de ventas en el **DDR Mérida (Yucatán)**, que produce el 45% del cerdo del Sureste
-(≈ 557,867 t de alimento al año), y abrir como segundo frente el centro de **Chiapas** (DDR Tuxtla Gutiérrez y
-DDR Villa Flores). La recomendación se sostiene mientras menos del 72% de la producción del DDR Mérida sea cautiva.
+Dirigir el siguiente esfuerzo de ventas al **DDR Valladolid (Yucatán)**: ≈ 144,554 t de alimento al año, crece 6.1%
+anual (2020–2023), no tiene fábricas de alimento registradas y está a ≈ 121 km de la planta (flete ≈ $164/t). Nunca
+baja del 2.º lugar en los 4 escenarios probados. El DDR Mérida es el mercado más grande, pero el más competido
+(18 fábricas sin contar la planta propia, 4 de ellas de Grupo Porcícola Mexicano) y casi empata con Valladolid en el escenario base: conviene defenderlo, no priorizar ahí el crecimiento.
 
 ## Archivos
 | Archivo | Qué es |
@@ -22,6 +24,9 @@ DDR Villa Flores). La recomendación se sostiene mientras menos del 72% de la pr
 | `data/siap_cierre_pecuario_2025.csv` | Archivo **original** del SIAP, sin cambios (3.4 MB, Latin-1) |
 | `data/municipios_sureste.geojson` | Límites municipales simplificados (INEGI/CONABIO 2023) |
 | `data/centroides_municipios.csv` | Un punto por municipio, para el mapa |
+| `data/siap_porcino_ddr_2020_2024.csv` | Producción porcina 2020–2024 por DDR (suma de los cierres municipales del SIAP) |
+| `data/denue_alimentos_animales_sureste.csv` | Fábricas de alimento para animales del DENUE (SCIAN 311110), sin datos personales |
+| `.streamlit/config.toml` | Tema claro de la app |
 | `consultas_verificacion.sql` | Las consultas que comprueban cada cifra |
 | `GUIA_PRESENTACION.md` | Guion de 7 minutos y preguntas probables |
 
@@ -29,6 +34,9 @@ DDR Villa Flores). La recomendación se sostiene mientras menos del 72% de la pr
 - SIAP (Secretaría de Agricultura). *Cierre de la producción pecuaria 2025*, nivel municipal, datos abiertos,
   cifras definitivas: https://nube.agricultura.gob.mx/datosAbiertos/Pecuario.php
 - Límites municipales: INEGI/CONABIO 2023, versión GeoJSON de https://github.com/PhantomInsights/mexico-geojson (MIT).
+- Cierres pecuarios 2020–2024 del mismo portal del SIAP (crecimiento).
+- DENUE del INEGI, descarga masiva del sector 31-33 (10 de diciembre de 2026), clase 311110 (competencia).
+- Flete: 20.1 MXN por km de tractocamión (CANACAR, 2025), 30 t por viaje y regreso vacío ≈ 1.35 MXN por t-km.
 - Conversión alimenticia de granja completa de 2.76 a 2.89 en granjas mexicanas: BM Editores,
   *Administración eficiente y rentable de una empresa porcina*.
 
@@ -49,7 +57,7 @@ streamlit run app.py
 
 ## Entrega del hito 1 (texto sugerido)
 - **Integrantes:** Juan José Molina, Jenaro Medina, Raúl Sandoval.
-- **Pregunta:** ¿En qué zonas del Sureste debe concentrar su fuerza de ventas una empresa de alimento balanceado porcino?
-- **Criterio:** maximizar ventas potenciales (toneladas de alimento demandadas por la producción porcina no cautiva).
+- **Pregunta:** ¿A qué DDR del Sureste debe dirigir su siguiente esfuerzo de ventas una empresa de alimento balanceado porcino con planta en Mérida?
+- **Criterio:** maximizar ventas rentables (puntaje de mercado, crecimiento, competencia y flete).
 - **Base:** SIAP, Cierre de la producción pecuaria 2025, nivel municipal (datos abiertos):
   https://nube.agricultura.gob.mx/datosAbiertos/Pecuario.php
