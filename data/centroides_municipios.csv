@@ -1,0 +1,1054 @@
+cve_ent,cve_mun,municipio_inegi,lat,lon
+4,11,"Candelaria",18.16029,-90.74447
+4,3,"Carmen",18.45313,-91.41272
+4,4,"Champotón",19.09472,-90.48170
+4,2,"Campeche",19.59188,-90.25415
+4,12,"Seybaplaya",19.60323,-90.62557
+4,6,"Hopelchén",19.53927,-89.62072
+4,7,"Palizada",18.26226,-92.00268
+4,8,"Tenabo",19.96378,-90.18697
+4,9,"Escárcega",18.57969,-90.76087
+4,13,"Dzitbalché",20.22843,-90.01414
+4,5,"Hecelchakán",20.09067,-90.07275
+4,10,"Calakmul",18.48620,-89.65757
+4,1,"Calkiní",20.52945,-90.36142
+7,78,"San Cristóbal de las Casas",16.68355,-92.61552
+7,85,"Soyaló",16.92601,-92.99623
+7,17,"Cintalapa de Figueroa",16.75225,-93.83280
+7,88,"Sunuapa",17.48326,-93.24242
+7,67,"Pantepec",17.19441,-93.05247
+7,86,"Suchiapa",16.59463,-93.12695
+7,18,"Coapilla",17.11829,-93.10961
+7,80,"Siltepec",15.55793,-92.34129
+7,91,"Tapilula",17.25492,-93.00541
+7,93,"Tenejapa",16.84769,-92.49693
+7,98,"Totolapa",16.51150,-92.66593
+7,100,"Tumbalá",17.30989,-92.28229
+7,105,"Unión Juárez",15.07093,-92.09124
+7,112,"San Juan Cancuc",16.93073,-92.39020
+7,49,"Larráinzar",16.92815,-92.78708
+7,50,"La Libertad",17.60056,-91.75620
+7,51,"Mapastepec",15.44688,-92.91538
+7,72,"Pueblo Nuevo Solistahuacán",17.22533,-92.84193
+7,110,"San Lucas",16.62793,-92.74221
+7,111,"Zinacantán",16.71227,-92.78553
+7,124,"Mezcalapa",17.23650,-93.63498
+7,123,"Emiliano Zapata",16.50865,-92.91652
+7,23,"Chamula",16.81719,-92.67805
+7,113,"Aldama",16.93232,-92.70031
+7,115,"Maravilla Tenejapa",16.21203,-91.26877
+7,77,"Salto de Agua",17.43512,-92.22496
+7,117,"Montecristo de Guerrero",15.67784,-92.66163
+7,118,"San Andrés Duraznal",17.16180,-92.80959
+7,121,"Rincón Chamula San Pedro",17.21996,-92.92945
+7,70,"El Porvenir",15.42878,-92.27404
+7,63,"Osumacinta",16.89622,-93.09196
+7,81,"Simojovel",17.14690,-92.53917
+7,69,"Pijijiapan",15.65334,-93.13629
+7,116,"Marqués de Comillas",16.27344,-90.71693
+7,90,"Tapalapa",17.21643,-93.10341
+7,22,"Chalchihuitán",17.03263,-92.61403
+7,62,"Ostuacán",17.44682,-93.38757
+7,119,"Santiago el Pinar",16.94846,-92.72281
+7,94,"Teopisca",16.55258,-92.52347
+7,92,"Tecpatán",17.15725,-93.38651
+7,87,"Suchiate",14.63251,-92.24132
+7,9,"Arriaga",16.25495,-93.89499
+7,8,"Ángel Albino Corzo",15.75876,-92.68955
+7,125,"Honduras de la Sierra",15.57343,-92.47433
+7,114,"Benemérito de las Américas",16.33946,-90.50187
+7,89,"Tapachula",14.92728,-92.32230
+7,84,"Solosuchiapa",17.39514,-93.00279
+7,83,"Socoltenango",16.10147,-92.43423
+7,82,"Sitalá",17.03747,-92.34649
+7,74,"Reforma",17.86887,-93.23722
+7,68,"Pichucalco",17.50933,-93.12880
+7,73,"Rayón",17.18520,-92.99892
+7,57,"Motozintla",15.30508,-92.34880
+7,65,"Palenque",17.45316,-91.81212
+7,60,"Ocotepec",17.22647,-93.17309
+7,58,"Nicolás Ruíz",16.43677,-92.59518
+7,59,"Ocosingo",16.65659,-91.19185
+7,37,"Huehuetán",15.02131,-92.42884
+7,35,"Frontera Hidalgo",14.75305,-92.21707
+7,56,"Mitontic",16.87640,-92.55919
+7,61,"Ocozocoautla de Espinosa",16.79314,-93.45696
+7,64,"Oxchuc",16.79635,-92.30688
+7,120,"Capitán Luis Ángel Vidal",15.55625,-92.61983
+7,101,"Tuxtla Gutiérrez",16.74522,-93.14181
+7,99,"La Trinitaria",15.97979,-91.99181
+7,122,"El Parral",16.33857,-92.99255
+7,97,"Tonalá",15.98228,-93.69681
+7,96,"Tila",17.37046,-92.49590
+7,1,"Acacoyagua",15.40606,-92.69729
+7,2,"Acala",16.53671,-92.82327
+7,3,"Acapetahua",15.22237,-92.76652
+7,4,"Altamirano",16.66759,-91.87675
+7,5,"Amatán",17.38903,-92.85034
+7,6,"Amatenango de la Frontera",15.52279,-92.08533
+7,7,"Amatenango del Valle",16.51625,-92.40065
+7,102,"Tuxtla Chico",14.87686,-92.19675
+7,55,"Metapa",14.82216,-92.20077
+7,54,"Mazatán",14.87752,-92.48669
+7,53,"Mazapa de Madero",15.35839,-92.18375
+7,52,"Las Margaritas",16.37401,-91.70939
+7,48,"Juárez",17.70067,-93.19780
+7,47,"Jitotol",17.08943,-92.84588
+7,103,"Tuzantán",15.14096,-92.40646
+7,104,"Tzimol",16.10912,-92.24385
+7,106,"Venustiano Carranza",16.30898,-92.63793
+7,10,"Bejucal de Ocampo",15.48564,-92.16099
+7,46,"Jiquipilas",16.57498,-93.60565
+7,45,"Ixtapangajoya",17.46109,-92.97929
+7,44,"Ixtapa",16.80762,-92.89865
+7,11,"Bella Vista",15.62305,-92.23230
+7,12,"Berriozábal",16.87169,-93.33708
+7,13,"Bochil",17.02284,-92.96090
+7,14,"El Bosque",17.02473,-92.74723
+7,15,"Cacahoatán",15.08751,-92.16464
+7,16,"Catazajá",17.76826,-92.03793
+7,19,"Comitán de Domínguez",16.29117,-92.17532
+7,20,"La Concordia",15.96015,-92.67000
+7,21,"Copainalá",17.11614,-93.24212
+7,43,"Ixtacomitán",17.42672,-93.09992
+7,42,"Ixhuatán",17.30477,-93.01963
+7,41,"La Independencia",16.21357,-91.90545
+7,40,"Huixtla",15.12213,-92.50400
+7,39,"Huitiupán",17.24075,-92.70286
+7,24,"Chanal",16.60263,-92.25726
+7,25,"Chapultenango",17.33582,-93.13150
+7,26,"Chenalhó",16.97156,-92.51918
+7,27,"Chiapa de Corzo",16.60132,-92.99682
+7,28,"Chiapilla",16.55813,-92.72304
+7,29,"Chicoasén",16.99491,-93.11988
+7,30,"Chicomuselo",15.79355,-92.41927
+7,31,"Chilón",17.10679,-92.06394
+7,38,"Huixtán",16.68309,-92.39419
+7,36,"La Grandeza",15.51022,-92.21528
+7,32,"Escuintla",15.35100,-92.55577
+7,33,"Francisco León",17.29128,-93.29047
+7,34,"Frontera Comalapa",15.78219,-92.07910
+7,75,"Las Rosas",16.36879,-92.37815
+7,76,"Sabanilla",17.32518,-92.63430
+7,107,"Villa Corzo",16.06319,-93.26500
+7,108,"Villaflores",16.37550,-93.35893
+7,109,"Yajalón",17.17738,-92.35209
+7,66,"Pantelhó",17.05051,-92.45544
+7,71,"Villa Comaltitlán",15.17097,-92.61289
+7,79,"San Fernando",16.91346,-93.22038
+23,4,"Othón P. Blanco",18.43723,-88.82571
+23,10,"Bacalar",18.94079,-88.61643
+23,7,"Lázaro Cárdenas",21.07762,-87.42706
+23,5,"Benito Juárez",21.07494,-86.92640
+23,6,"José María Morelos",19.70415,-88.79556
+23,9,"Tulum",20.14675,-87.54331
+23,1,"Cozumel",20.43170,-86.92045
+23,2,"Felipe Carrillo Puerto",19.73777,-88.08007
+23,3,"Isla Mujeres",21.39969,-86.99608
+23,11,"Puerto Morelos",20.93198,-87.20118
+23,8,"Solidaridad",20.58428,-87.50339
+27,11,"Jonuta",18.13457,-92.21691
+27,13,"Nacajuca",18.17836,-92.95515
+27,16,"Teapa",17.61958,-92.97268
+27,15,"Tacotalpa",17.51598,-92.71411
+27,14,"Paraíso",18.36237,-93.18836
+27,1,"Balancán",17.79752,-91.34591
+27,4,"Centro",18.02717,-92.77478
+27,5,"Comalcalco",18.28989,-93.32076
+27,6,"Cunduacán",18.08729,-93.23214
+27,12,"Macuspana",17.85568,-92.42239
+27,17,"Tenosique",17.45969,-91.31340
+27,7,"Emiliano Zapata",17.69390,-91.63947
+27,8,"Huimanguillo",17.76210,-93.66344
+27,2,"Cárdenas",18.16924,-93.70523
+27,9,"Jalapa",17.77081,-92.80215
+27,3,"Centla",18.35368,-92.65220
+27,10,"Jalpa de Méndez",18.23790,-93.07873
+31,68,"Sinanché",21.26763,-89.19652
+31,66,"Santa Elena",20.25519,-89.73650
+31,29,"Dzilam González",21.32417,-88.79941
+31,1,"Abalá",20.66020,-89.65533
+31,3,"Akil",20.26005,-89.34373
+31,4,"Baca",21.13422,-89.40183
+31,5,"Bokobá",20.99550,-89.17330
+31,81,"Tekom",20.50119,-88.39190
+31,64,"Sanahcat",20.76145,-89.20038
+31,58,"Peto",20.05170,-88.82868
+31,55,"Opichén",20.54992,-89.84566
+31,7,"Cacalchén",20.98360,-89.24316
+31,49,"Mayapán",20.49246,-89.19178
+31,9,"Cansahcab",21.16760,-89.06596
+31,24,"Chumayel",20.46953,-89.27801
+31,106,"Yobaín",21.28525,-89.12054
+31,22,"Chikindzonot",20.25293,-88.49563
+31,41,"Kanasín",20.91523,-89.54256
+31,38,"Hunucmá",21.07563,-89.98939
+31,30,"Dzitás",20.83281,-88.52786
+31,21,"Chichimilá",20.46649,-88.17999
+31,18,"Chapab",20.50019,-89.50761
+31,17,"Chankom",20.46527,-88.57593
+31,11,"Celestún",20.92185,-90.29877
+31,8,"Calotmul",20.99820,-88.14488
+31,102,"Valladolid",20.61428,-88.09252
+31,101,"Umán",20.84713,-89.76791
+31,10,"Cantamayec",20.41310,-89.05712
+31,12,"Cenotillo",21.03071,-88.59523
+31,13,"Conkal",21.07506,-89.52912
+31,71,"Sudzal",20.78449,-88.83210
+31,69,"Sotuta",20.61572,-88.96930
+31,67,"Seyé",20.84884,-89.35515
+31,15,"Cuzamá",20.71308,-89.35736
+31,16,"Chacsinkín",20.21014,-89.01522
+31,23,"Chocholá",20.72675,-89.85635
+31,50,"Mérida",20.94152,-89.65331
+31,65,"San Felipe",21.49466,-88.29798
+31,61,"Río Lagartos",21.52050,-88.13315
+31,92,"Tixcacalcupul",20.41285,-88.32228
+31,93,"Tixkokob",20.97562,-89.34887
+31,59,"Progreso",21.24568,-89.68064
+31,94,"Tixméhuac",20.24833,-89.08496
+31,57,"Panabá",21.33979,-88.29954
+31,56,"Oxkutzcab",20.13936,-89.55048
+31,6,"Buctzotz",21.21277,-88.64619
+31,25,"Dzan",20.39708,-89.47053
+31,26,"Dzemul",21.25172,-89.32695
+31,27,"Dzidzantún",21.28919,-89.03629
+31,31,"Dzoncauich",21.09530,-88.82654
+31,33,"Halachó",20.58628,-90.28328
+31,2,"Acanceh",20.81788,-89.46704
+31,28,"Dzilam de Bravo",21.44043,-88.62639
+31,19,"Chemax",20.73205,-87.84051
+31,75,"Teabo",20.38071,-89.21271
+31,34,"Hocabá",20.80946,-89.25499
+31,35,"Hoctún",20.88615,-89.18323
+31,62,"Sacalum",20.50535,-89.61108
+31,36,"Homún",20.66457,-89.23745
+31,42,"Kantunil",20.75149,-88.96813
+31,98,"Tzucacab",19.92196,-89.00870
+31,76,"Tecoh",20.66567,-89.44044
+31,89,"Ticul",20.36438,-89.55431
+31,84,"Temax",21.17309,-88.89168
+31,79,"Tekax",19.97581,-89.34180
+31,37,"Huhí",20.68884,-89.13693
+31,39,"Ixil",21.22940,-89.47666
+31,20,"Chicxulub Pueblo",21.15293,-89.52556
+31,43,"Kaua",20.59881,-88.40329
+31,44,"Kinchil",20.84303,-90.10552
+31,45,"Kopomá",20.64309,-89.90033
+31,46,"Mama",20.51015,-89.38490
+31,47,"Maní",20.39014,-89.37526
+31,48,"Maxcanú",20.59647,-90.07689
+31,51,"Mocochá",21.14434,-89.44691
+31,52,"Motul",21.16538,-89.33730
+31,53,"Muna",20.46804,-89.73191
+31,54,"Muxupip",21.05556,-89.32322
+31,60,"Quintana Roo",20.83893,-88.61618
+31,63,"Samahil",20.84795,-89.96502
+31,70,"Sucilá",21.21050,-88.38146
+31,72,"Suma",21.10855,-89.16052
+31,73,"Tahdziú",20.24622,-88.88845
+31,32,"Espita",21.00982,-88.36190
+31,74,"Tahmek",20.90041,-89.27955
+31,77,"Tekal de Venegas",21.02033,-88.86037
+31,78,"Tekantó",21.00766,-89.09795
+31,80,"Tekit",20.56823,-89.27540
+31,82,"Telchac Pueblo",21.21935,-89.25562
+31,83,"Telchac Puerto",21.30832,-89.27368
+31,14,"Cuncunul",20.62181,-88.32620
+31,86,"Tepakán",21.06334,-89.01511
+31,87,"Tetiz",20.95628,-90.05193
+31,88,"Teya",21.05709,-89.07860
+31,90,"Timucuy",20.74186,-89.57336
+31,40,"Izamal",20.88367,-88.87183
+31,85,"Temozón",20.89391,-88.07284
+31,104,"Yaxcabá",20.48457,-88.78673
+31,91,"Tinum",20.74121,-88.44374
+31,96,"Tizimín",21.24905,-87.87292
+31,99,"Uayma",20.78824,-88.31758
+31,95,"Tixpéhual",20.96085,-89.43940
+31,97,"Tunkás",20.89695,-88.74630
+31,103,"Xocchel",20.79549,-89.10913
+31,105,"Yaxkukul",21.05652,-89.44115
+31,100,"Ucú",21.08603,-89.77997
+30,80,"Ixhuatlán del Café",19.02662,-96.92731
+30,162,"Tenampa",19.25834,-96.84331
+30,153,"Tancoco",21.26659,-97.80187
+30,97,"Lerdo de Tejada",18.65928,-95.49004
+30,81,"Ixhuatlancillo",18.89304,-97.16725
+30,82,"Ixhuatlán del Sureste",17.98135,-94.39849
+30,83,"Ixhuatlán de Madero",20.70511,-98.02324
+30,167,"Tepetzintla",21.15101,-97.85874
+30,10,"Altotonga",19.76492,-97.12807
+30,169,"José Azueta",18.13760,-95.71061
+30,185,"Tlilapan",18.79330,-97.10373
+30,209,"Tatahuicapan de Juárez",18.34935,-94.75964
+30,187,"Tonayán",19.72045,-96.93757
+30,108,"Minatitlán",17.70527,-94.38617
+30,173,"Tezonapa",18.55873,-96.78234
+30,84,"Ixmatlahuacan",18.49829,-95.92515
+30,85,"Ixtaczoquitlán",18.85134,-97.02711
+30,86,"Jalacingo",19.77368,-97.29042
+30,88,"Jalcomulco",19.33507,-96.75272
+30,89,"Jáltipan",17.86169,-94.68551
+30,90,"Jamapa",18.99063,-96.25887
+30,91,"Jesús Carranza",17.38793,-94.90950
+30,92,"Xico",19.44578,-97.07076
+30,188,"Totutla",19.23232,-96.93981
+30,94,"Juan Rodríguez Clara",17.97321,-95.34413
+30,208,"Carlos A. Carrillo",18.32836,-95.71540
+30,11,"Alvarado",18.82867,-95.92388
+30,12,"Amatitlán",18.43742,-95.69774
+30,15,"Angel R. Cabada",18.59272,-95.38617
+30,16,"La Antigua",19.31773,-96.31842
+30,17,"Apazapan",19.34336,-96.69473
+30,117,"Omealca",18.70904,-96.67594
+30,113,"Naranjal",18.79808,-96.94997
+30,114,"Nautla",20.12277,-96.80115
+30,115,"Nogales",18.83469,-97.20166
+30,163,"Tenochtitlán",19.82510,-96.94195
+30,19,"Astacinga",18.55482,-97.10601
+30,42,"Colipa",19.93494,-96.71922
+30,43,"Comapa",19.14157,-96.66425
+30,44,"Córdoba",18.92393,-96.92780
+30,47,"Coscomatepec",19.05915,-97.09953
+30,49,"Cotaxtla",18.85766,-96.35100
+30,52,"Cuichapa",18.77009,-96.83327
+30,99,"Maltrata",18.84360,-97.26729
+30,100,"Manlio Fabio Altamirano",19.08653,-96.31896
+30,101,"Mariano Escobedo",18.92616,-97.21656
+30,103,"Mecatlán",20.20963,-97.66603
+30,189,"Tuxpan",20.93371,-97.39689
+30,190,"Tuxtilla",18.19069,-95.86597
+30,191,"Ursulo Galván",19.44595,-96.39800
+30,192,"Vega de Alatorre",19.99282,-96.72018
+30,105,"Medellín de Bravo",18.99231,-96.13774
+30,184,"Tlaquilpa",18.61280,-97.10433
+30,172,"Texistepec",17.77747,-94.80124
+30,171,"Texhuacán",18.61604,-97.03065
+30,170,"Texcatepec",20.62219,-98.30074
+30,207,"Tres Valles",18.29216,-96.16641
+30,135,"Rafael Delgado",18.79608,-97.12250
+30,134,"Puente Nacional",19.31371,-96.53554
+30,137,"Los Reyes",18.67194,-97.04149
+30,196,"Yanga",18.82256,-96.78968
+30,197,"Yecuatla",19.84656,-96.77772
+30,198,"Zacualpan",20.50470,-98.35579
+30,139,"Saltabarranca",18.54658,-95.52339
+30,186,"Tomatlán",19.01862,-96.99041
+30,200,"Zentla",19.07809,-96.78918
+30,201,"Zongolica",18.65183,-96.94575
+30,202,"Zontecomatlán de López y Fuentes",20.73576,-98.30588
+30,204,"Agua Dulce",18.08995,-94.16236
+30,194,"Villa Aldama",19.65181,-97.19783
+30,195,"Xoxocotla",18.62964,-97.16562
+30,21,"Atoyac",18.92433,-96.79948
+30,20,"Atlahuilco",18.68564,-97.09496
+30,199,"Zaragoza",17.94752,-94.63511
+30,206,"Nanchital de Lázaro Cárdenas del Río",18.06604,-94.38153
+30,122,"Pajapan",18.21868,-94.66359
+30,210,"Uxpanapa",17.31126,-94.33213
+30,211,"San Rafael",20.21396,-96.89929
+30,212,"Santiago Sochiapan",17.63459,-95.66038
+30,28,"Boca del Río",19.11308,-96.11199
+30,203,"Zozocolco de Hidalgo",20.12763,-97.55699
+30,205,"El Higo",21.76728,-98.38440
+30,27,"Benito Juárez",20.81697,-98.17827
+30,26,"Banderilla",19.58966,-96.93605
+30,25,"Ayahualulco",19.39856,-97.18835
+30,18,"Aquila",18.78830,-97.32392
+30,9,"Alto Lucero de Gutiérrez Barrios",19.72851,-96.53158
+30,24,"Tlaltetela",19.28372,-96.93302
+30,4,"Actopan",19.56091,-96.52882
+30,23,"Atzalan",19.90528,-97.09776
+30,30,"Camerino Z. Mendoza",18.78963,-97.15993
+30,168,"Tequila",18.74948,-96.99789
+30,166,"Tepetlán",19.66392,-96.77883
+30,165,"Tepatlaxco",19.04837,-96.84877
+30,164,"Teocelo",19.37320,-96.95504
+30,126,"Paso de Ovejas",19.25750,-96.43765
+30,50,"Coxquihui",20.21449,-97.55583
+30,46,"Cosautlán de Carvajal",19.32936,-96.96862
+30,121,"Ozuluama de Mascareñas",21.69933,-97.85213
+30,128,"Perote",19.51086,-97.26853
+30,106,"Miahuatlán",19.73115,-96.88265
+30,145,"Soconusco",18.00668,-94.81038
+30,146,"Sochiapa",19.17111,-96.92316
+30,147,"Soledad Atzompa",18.70695,-97.18362
+30,148,"Soledad de Doblado",19.06106,-96.47697
+30,149,"Soteapan",18.22865,-94.90825
+30,150,"Tamalín",21.50522,-97.63157
+30,104,"Mecayapan",18.49788,-94.85194
+30,102,"Martínez de la Torre",20.11972,-97.04616
+30,8,"Alpatláhuac",19.09940,-97.13565
+30,71,"Huatusco",19.14563,-96.96550
+30,112,"Naolinco",19.63885,-96.85587
+30,32,"Catemaco",18.43551,-95.00949
+30,111,"Moloacán",17.99264,-94.28233
+30,110,"Mixtla de Altamirano",18.60155,-96.97682
+30,7,"Camarón de Tejeda",19.00299,-96.55122
+30,33,"Cazones de Herrera",20.70942,-97.29804
+30,6,"Acultzingo",18.70795,-97.28637
+30,41,"Coetzala",18.77502,-96.91707
+30,51,"Coyutla",20.33359,-97.62754
+30,45,"Cosamaloapan de Carpio",18.28192,-95.96408
+30,14,"Amatlán de los Reyes",18.87251,-96.86857
+30,13,"Naranjos Amatlán",21.30868,-97.67644
+30,5,"Acula",18.56249,-95.80450
+30,127,"La Perla",18.98238,-97.18586
+30,69,"Gutiérrez Zamora",20.45124,-97.10382
+30,2,"Acatlán",19.68882,-96.84355
+30,29,"Calcahualco",19.10073,-97.22798
+30,34,"Cerro Azul",21.18518,-97.75734
+30,35,"Citlaltépetl",21.33687,-97.88350
+30,36,"Coacoatzintla",19.68077,-96.95290
+30,37,"Coahuitlán",20.26727,-97.71073
+30,38,"Coatepec",19.44484,-96.93360
+30,39,"Coatzacoalcos",18.13679,-94.37776
+30,40,"Coatzintla",20.42778,-97.53974
+30,64,"Chumatlán",20.22200,-97.58717
+30,65,"Emiliano Zapata",19.45697,-96.79128
+30,66,"Espinal",20.25548,-97.43149
+30,67,"Filomeno Mata",20.21307,-97.71551
+30,68,"Fortín",18.89470,-96.99721
+30,70,"Hidalgotitlán",17.58207,-94.60353
+30,59,"Chinameca",18.06030,-94.70453
+30,72,"Huayacocotla",20.52387,-98.48617
+30,73,"Hueyapan de Ocampo",18.19506,-95.18081
+30,48,"Cosoleacaque",18.00602,-94.61748
+30,120,"Oteapan",17.98742,-94.67207
+30,74,"Huiloapan de Cuauhtémoc",18.81642,-97.13397
+30,75,"Ignacio de la Llave",18.65610,-95.97265
+30,22,"Atzacan",18.93401,-97.07774
+30,98,"Magdalena",18.76853,-97.04859
+30,1,"Acajete",19.56610,-97.04709
+30,107,"Las Minas",19.70391,-97.15597
+30,78,"Ixcatepec",21.24934,-98.05198
+30,109,"Misantla",19.95910,-96.85806
+30,79,"Ixhuacán de los Reyes",19.37267,-97.08595
+30,116,"Oluta",17.89593,-94.90487
+30,131,"Poza Rica de Hidalgo",20.53910,-97.44456
+30,31,"Carrillo Puerto",18.82159,-96.58428
+30,136,"Rafael Lucio",19.59973,-96.98484
+30,138,"Río Blanco",18.84522,-97.15229
+30,140,"San Andrés Tenejapan",18.77154,-97.09598
+30,141,"San Andrés Tuxtla",18.46337,-95.19832
+30,142,"San Juan Evangelista",17.76253,-95.23043
+30,143,"Santiago Tuxtla",18.40540,-95.39807
+30,144,"Sayula de Alemán",17.74768,-94.95440
+30,151,"Tamiahua",21.33928,-97.49702
+30,183,"Tlapacoyan",20.02211,-97.15669
+30,124,"Papantla",20.41256,-97.32628
+30,3,"Acayucan",18.02810,-95.03594
+30,152,"Tampico Alto",21.85115,-97.63529
+30,182,"Tlalnelhuayocan",19.54237,-96.99223
+30,181,"Tlalixcoyan",18.77317,-96.20589
+30,180,"Tlachichilco",20.61713,-98.17307
+30,178,"Tlacotalpan",18.52076,-95.62304
+30,175,"Tihuatlán",20.67540,-97.49383
+30,125,"Paso del Macho",18.94764,-96.64398
+30,193,"Veracruz",19.18379,-96.21509
+30,179,"Tlacotepec de Mejía",19.18281,-96.78282
+30,93,"Jilotepec",19.61115,-96.90526
+30,53,"Cuitláhuac",18.78976,-96.73101
+30,54,"Chacaltianguis",18.21079,-95.78669
+30,55,"Chalma",21.21032,-98.38357
+30,177,"Tlacolulan",19.70193,-97.01579
+30,56,"Chiconamel",21.17013,-98.35766
+30,57,"Chiconquiaco",19.75844,-96.77343
+30,58,"Chicontepec",21.00700,-98.06372
+30,129,"Platón Sánchez",21.29685,-98.42167
+30,119,"Otatitlán",18.17238,-96.03929
+30,87,"Xalapa",19.54203,-96.89983
+30,60,"Chinampa de Gorostiza",21.37568,-97.66098
+30,154,"Tantima",21.41374,-97.85398
+30,61,"Las Choapas",17.56349,-93.94001
+30,62,"Chocamán",19.00035,-97.03727
+30,63,"Chontla",21.42692,-98.00925
+30,118,"Orizaba",18.85923,-97.11065
+30,155,"Tantoyuca",21.38968,-98.19708
+30,156,"Tatatila",19.71330,-97.07823
+30,123,"Pánuco",22.08052,-98.23296
+30,157,"Castillo de Teayo",20.73094,-97.67694
+30,158,"Tecolutla",20.41889,-96.99386
+30,159,"Tehuipango",18.52002,-97.06379
+30,160,"Álamo Temapache",20.99126,-97.74924
+30,130,"Playa Vicente",17.75775,-95.66723
+30,96,"Landero y Coss",19.74272,-96.85697
+30,95,"Juchique de Ferrer",19.82378,-96.65269
+30,132,"Las Vigas de Ramírez",19.61762,-97.09987
+30,133,"Pueblo Viejo",22.16384,-97.89856
+30,161,"Tempoal",21.55025,-98.42049
+30,76,"Ilamatlán",20.76435,-98.42693
+30,176,"Tlacojalpan",18.19423,-95.93238
+30,174,"Tierra Blanca",18.52725,-96.21520
+30,77,"Isla",18.12289,-95.58428
+20,84,"San Agustín Etla",17.20400,-96.71808
+20,481,"Santiago Nuyoó",17.01030,-97.74943
+20,517,"Santo Domingo Tepuxtepec",16.93434,-96.09692
+20,524,"Santo Domingo Yodohino",17.63888,-97.69967
+20,378,"Santa Cruz Mixtepec",16.78111,-96.85555
+20,54,"Magdalena Zahuatlán",17.39126,-97.22609
+20,542,"Taniche",16.56761,-96.76468
+20,489,"Santiago Tetepec",16.35890,-97.65447
+20,544,"Teococuilco de Marcos Pérez",17.31850,-96.67230
+20,490,"Santiago Texcalcingo",18.21559,-96.97543
+20,333,"San Pedro Totolápam",16.65731,-96.23416
+20,334,"Villa de Tututepec",16.09822,-97.56457
+20,562,"Magdalena Yodocono de Porfirio Díaz",17.37903,-97.39217
+20,133,"San Esteban Atatlahuca",17.07487,-97.68955
+20,134,"San Felipe Jalapa de Díaz",18.06621,-96.54525
+20,138,"San Francisco Cajonos",17.18021,-96.26816
+20,149,"San Francisco Sola",16.51902,-96.90287
+20,161,"San Jerónimo Sosola",17.38390,-97.05762
+20,159,"San Jerónimo Coatlán",16.19453,-96.94069
+20,437,"Santa María Tlahuitoltepec",17.12591,-96.02908
+20,441,"Santa María Xadani",16.36902,-95.01904
+20,446,"Santa María Yucuhiti",17.02705,-97.80148
+20,447,"Santa María Zacatepec",16.76802,-97.98171
+20,469,"Santiago Juxtlahuaca",17.20856,-98.03835
+20,511,"Santo Domingo Nuxaá",17.16103,-97.03919
+20,513,"Santo Domingo Petapa",16.85114,-95.21204
+20,278,"San Miguel Soyaltepec",18.25086,-96.43788
+20,457,"Santiago Camotlán",17.54489,-96.15860
+20,163,"San Jerónimo Tecóatl",18.14623,-96.94197
+20,166,"San José Chiltepec",17.91358,-96.09728
+20,237,"San Marcos Arteaga",17.74601,-97.94266
+20,506,"Santo Domingo Albarradas",17.06401,-96.20553
+20,482,"Santiago Pinotepa Nacional",16.29620,-98.16023
+20,508,"Santo Domingo Chihuitán",16.63892,-95.17596
+20,205,"San Juan Lalana",17.51211,-95.83318
+20,271,"San Miguel Mixtepec",16.75921,-96.96020
+20,329,"San Pedro Teozacoalco",17.00295,-97.30253
+20,330,"San Pedro Teutila",17.97783,-96.64165
+20,238,"San Martín de los Cansecos",16.65895,-96.72562
+20,545,"Teotitlán de Flores Magón",18.11935,-97.08730
+20,546,"Teotitlán del Valle",17.04940,-96.50289
+20,547,"Teotongo",17.74585,-97.54236
+20,170,"San José Lachiguiri",16.39352,-96.32577
+20,230,"San Lorenzo Victoria",17.62507,-98.11582
+20,168,"San José Estancia Grande",16.37683,-98.25646
+20,184,"San Juan Bautista Tuxtepec",18.05041,-96.11442
+20,185,"San Juan Cacahuatepec",16.65555,-98.19348
+20,186,"San Juan Cieneguilla",17.87496,-98.31036
+20,214,"San Juan Quiotepec",17.67252,-96.63590
+20,220,"San Juan Tepeuxila",17.74961,-96.73428
+20,227,"San Lorenzo Cacaotepec",17.12592,-96.80753
+20,261,"San Miguel Amatitlán",17.88602,-98.03088
+20,552,"Tlacotepec Plumas",17.87202,-97.47039
+20,262,"San Miguel Amatlán",17.19946,-96.45975
+20,266,"San Miguel del Puerto",15.95152,-96.09827
+20,246,"San Mateo Cajonos",17.15428,-96.20107
+20,277,"Villa Sola de Vega",16.57161,-97.10354
+20,550,"San Jerónimo Tlacochahuaya",17.01885,-96.54499
+20,253,"San Mateo Piñas",15.97481,-96.34558
+20,254,"San Mateo Río Hondo",16.09947,-96.56999
+20,272,"San Miguel Panixtlahuaca",16.22575,-97.43480
+20,273,"San Miguel Peras",16.92518,-97.02525
+20,275,"San Miguel Quetzaltepec",16.97903,-95.76708
+20,551,"Tlacolula de Matamoros",16.93146,-96.46111
+20,357,"Santa Ana Tavela",16.60761,-95.87920
+20,553,"Tlalixtac de Cabrera",17.07729,-96.63636
+20,265,"San Miguel Chimalapa",16.62357,-94.27059
+20,493,"Santiago Tillo",17.46793,-97.31734
+20,318,"San Pedro Mixtepec",15.94623,-97.07084
+20,327,"San Pedro Tapanatepec",16.30373,-94.28523
+20,554,"Totontepec Villa de Morelos",17.23595,-96.03586
+20,555,"Trinidad Zaachila",16.92432,-96.78988
+20,556,"La Trinidad Vista Hermosa",17.77447,-97.49614
+20,18,"Concepción Buenavista",17.98642,-97.43815
+20,36,"Guevea de Humboldt",16.85226,-95.37204
+20,338,"Villa de Etla",17.19711,-96.79629
+20,344,"San Sebastián Coatlán",16.10328,-96.86992
+20,366,"Santa Catarina Loxicha",16.06682,-96.71306
+20,377,"Santa Cruz Itundujia",16.75744,-97.67367
+20,451,"Santiago Apoala",17.63944,-97.14060
+20,404,"Santa María Chachoápam",17.57439,-97.23936
+20,407,"Santa María Chimalapa",16.94168,-94.35867
+20,502,"Santiago Zacatepec",17.20289,-95.90244
+20,5,"Asunción Ixtaltepec",16.64421,-94.92864
+20,558,"Valerio Trujano",17.77245,-96.98792
+20,561,"Yaxe",16.70683,-96.44401
+20,56,"Mártires de Tacubaya",16.54975,-98.23808
+20,563,"Yogana",16.43913,-96.81550
+20,564,"Yutanduchi de Guerrero",17.07614,-97.29215
+20,565,"Villa de Zaachila",16.95299,-96.78395
+20,99,"San Andrés Tepetlapa",17.66241,-98.38938
+20,491,"Santiago Textitlán",16.71783,-97.31492
+20,497,"Santiago Yaitepec",16.21233,-97.23847
+20,549,"Heroica Villa Tezoatlán de Segura y Luna, Cuna de la Independencia de Oaxaca",17.57298,-97.85963
+20,31,"Tamazulápam del Espíritu Santo",17.03265,-96.01489
+20,279,"San Miguel Suchixtepec",16.07863,-96.45707
+20,401,"Santa María Colotepec",15.85295,-96.93971
+20,367,"Santa Catarina Mechoacán",16.34430,-97.83132
+20,503,"Santiago Zoochila",17.21301,-96.25014
+20,379,"Santa Cruz Nundaco",17.15496,-97.72283
+20,494,"Santiago Tlazoyaltepec",17.02855,-96.97616
+20,500,"Santiago Yosondúa",16.84666,-97.49564
+20,499,"Santiago Yolomécatl",17.46584,-97.57124
+20,58,"Mazatlán Villa de Flores",18.01488,-96.90709
+20,59,"Miahuatlán de Porfirio Díaz",16.36109,-96.58505
+20,177,"San Juan Bautista Cuicatlán",17.72550,-96.92219
+20,359,"Santa Ana Yareni",17.39708,-96.62154
+20,364,"Santa Catarina Juquila",16.17998,-97.33035
+20,569,"Santa Inés de Zaragoza",17.26455,-97.14458
+20,570,"Zimatlán de Álvarez",16.87275,-96.80131
+20,567,"Zapotitlán Lagunas",17.78423,-98.39236
+20,57,"Matías Romero Avendaño",17.13245,-94.87858
+20,423,"Santa María Nduayaco",17.40331,-97.50338
+20,112,"San Baltazar Chichicápam",16.75845,-96.49361
+20,510,"Santo Domingo Ixcatlán",16.90910,-97.52445
+20,371,"Santa Catarina Ticuá",17.05558,-97.53674
+20,424,"Santa María Ozolotepec",16.09765,-96.35368
+20,406,"Santa María Chilchotla",18.28880,-96.73910
+20,410,"Santa María Ecatepec",16.22192,-95.98122
+20,435,"Santa María Tepantlali",16.94263,-95.98907
+20,417,"Santa María Jacatepec",17.86795,-96.20398
+20,422,"Santa María Nativitas",17.64168,-97.33275
+20,439,"Santa María Tonameca",15.78123,-96.68362
+20,450,"Santiago Amoltepec",16.64917,-97.52165
+20,75,"Reforma de Pineda",16.39441,-94.45484
+20,501,"Santiago Yucuyachi",17.60983,-98.24481
+20,504,"Nuevo Zoquiápam",17.24918,-96.65647
+20,505,"Santo Domingo Ingenio",16.57054,-94.74249
+20,251,"San Mateo Nejápam",17.64571,-98.42987
+20,459,"Villa de Santiago Chazumba",18.17832,-97.69943
+20,477,"Santiago Minas",16.43405,-97.27422
+20,484,"Santiago Tamazola",17.74463,-98.24458
+20,485,"Santiago Tapextla",16.32963,-98.47694
+20,492,"Santiago Tilantongo",17.19646,-97.37071
+20,495,"Santiago Xanica",16.01716,-96.25293
+20,534,"San Vicente Coatlán",16.37599,-96.83204
+20,537,"Silacayoápam",17.58850,-98.07167
+20,543,"Tataltepec de Valdés",16.31255,-97.52039
+20,548,"Tepelmeme Villa de Morelos",18.00716,-97.28854
+20,463,"Santiago Huauclilla",17.49086,-97.04397
+20,467,"Santiago Jamiltepec",16.22476,-97.78075
+20,559,"San Juan Bautista Valle Nacional",17.82008,-96.33946
+20,169,"San José Independencia",18.25521,-96.64147
+20,117,"San Bartolomé Loxicha",15.95700,-96.76398
+20,512,"Santo Domingo Ozolotepec",16.17576,-96.32153
+20,514,"Santo Domingo Roayaga",17.33301,-96.06399
+20,118,"San Bartolomé Quialana",16.89429,-96.49917
+20,518,"Santo Domingo Tlatayápam",17.40181,-97.34305
+20,568,"Zapotitlán Palmas",17.88212,-97.83578
+20,521,"Santo Domingo Tonaltepec",17.61534,-97.35071
+20,1,"Abejones",17.48931,-96.61988
+20,256,"San Mateo Tlapiltepec",17.80391,-97.42894
+20,3,"Asunción Cacalotepec",17.03832,-95.92853
+20,263,"San Miguel Coatlán",16.16924,-96.68253
+20,4,"Asunción Cuyotepeji",17.93099,-97.65369
+20,7,"Asunción Ocotlán",16.76203,-96.72577
+20,267,"San Miguel del Río",17.32968,-96.57642
+20,11,"Calihualá",17.55658,-98.25326
+20,27,"Chiquihuitlán de Benito Juárez",17.99008,-96.74908
+20,30,"El Espinal",16.46091,-95.05818
+20,519,"Santo Domingo Tomaltepec",17.06998,-96.59718
+20,13,"Ciénega de Zimatlán",16.89311,-96.76641
+20,460,"Santiago Choápam",17.36097,-95.88645
+20,44,"Loma Bonita",18.00139,-95.88826
+20,17,"La Compañía",16.58024,-96.85818
+20,507,"Santo Domingo Armenta",16.34105,-98.35920
+20,49,"Magdalena Ocotlán",16.70958,-96.71497
+20,520,"Santo Domingo Tonalá",17.67985,-97.97555
+20,19,"Concepción Pápalo",17.87406,-96.86509
+20,22,"Cosoltepec",18.14292,-97.81309
+20,24,"Cuyamecalco Villa de Zaragoza",17.97103,-96.86630
+20,25,"Chahuites",16.27606,-94.20462
+20,26,"Chalcatongo de Hidalgo",16.99846,-97.56964
+20,29,"Eloxochitlán de Flores Magón",18.19742,-96.87230
+20,32,"Fresnillo de Trujano",17.92929,-98.13447
+20,515,"Santo Domingo Tehuantepec",16.18890,-95.39602
+20,516,"Santo Domingo Teojomulco",16.58953,-97.28095
+20,33,"Guadalupe Etla",17.17579,-96.80886
+20,50,"Magdalena Peñasco",17.23542,-97.56415
+20,34,"Guadalupe de Ramírez",17.75533,-98.14680
+20,35,"Guelatao de Juárez",17.31406,-96.49917
+20,51,"Magdalena Teitipac",16.88619,-96.55773
+20,536,"San Vicente Nuñú",17.41876,-97.43523
+20,37,"Mesones Hidalgo",16.91812,-98.01870
+20,40,"Huautepec",18.07024,-96.77506
+20,41,"Huautla de Jiménez",18.14721,-96.80070
+20,42,"Ixtlán de Juárez",17.47684,-96.34600
+20,45,"Magdalena Apasco",17.24932,-96.80833
+20,53,"Magdalena Tlacotepec",16.51544,-95.25199
+20,46,"Magdalena Jaltepec",17.24503,-97.25034
+20,47,"Santa Magdalena Jicotlán",17.80391,-97.48166
+20,48,"Magdalena Mixtepec",16.90448,-96.90481
+20,522,"Santo Domingo Xagacía",17.12715,-96.29737
+20,456,"Santiago Cacaloxtepec",17.73023,-97.73521
+20,60,"Mixistlán de la Reforma",17.17294,-96.09161
+20,61,"Monjas",16.37440,-96.63275
+20,62,"Natividad",17.30242,-96.42506
+20,63,"Nazareno Etla",17.18166,-96.82864
+20,65,"Ixpantepec Nieves",17.50377,-98.01828
+20,69,"La Pe",16.62290,-96.79377
+20,70,"Pinotepa de Don Luis",16.40259,-97.96084
+20,71,"Pluma Hidalgo",15.92226,-96.44079
+20,72,"San José del Progreso",16.67562,-96.66638
+20,74,"Santa Catarina Quioquitani",16.31758,-96.28949
+20,76,"La Reforma",16.65919,-97.86450
+20,190,"San Juan Cotzocón",17.31259,-95.52974
+20,78,"Rojas de Cuauhtémoc",17.00540,-96.63889
+20,77,"Reyes Etla",17.20955,-96.82404
+20,523,"Santo Domingo Yanhuitlán",17.52606,-97.33594
+20,81,"San Agustín Atenango",17.58627,-98.00091
+20,80,"San Agustín Amatengo",16.51935,-96.79683
+20,82,"San Agustín Chayuco",16.45590,-97.79988
+20,86,"San Agustín Tlacotepec",17.20071,-97.52040
+20,83,"San Agustín de las Juntas",16.99073,-96.68403
+20,92,"San Andrés Ixtlahuaca",17.05885,-96.85763
+20,87,"San Agustín Yatareni",17.08048,-96.67822
+20,89,"San Andrés Dinicuiti",17.69897,-97.69249
+20,90,"San Andrés Huaxpaltepec",16.34118,-97.93463
+20,91,"San Andrés Huayápam",17.12860,-96.66728
+20,94,"San Andrés Nuxiño",17.22875,-97.06983
+20,96,"San Andrés Sinaxtla",17.48541,-97.27335
+20,97,"San Andrés Solaga",17.27451,-96.22060
+20,98,"San Andrés Teotilálpam",17.95113,-96.64844
+20,95,"San Andrés Paxtlán",16.21228,-96.51637
+20,100,"San Andrés Yaá",17.29422,-96.12644
+20,101,"San Andrés Zabache",16.60481,-96.86396
+20,102,"San Andrés Zautla",17.18295,-96.90520
+20,233,"San Lucas Quiaviní",16.88270,-96.45460
+20,103,"San Antonino Castillo Velasco",16.81615,-96.69515
+20,104,"San Antonino el Alto",16.82224,-97.00100
+20,105,"San Antonino Monte Verde",17.52382,-97.75100
+20,107,"San Antonio de la Cal",17.02815,-96.69562
+20,108,"San Antonio Huitepec",16.92197,-97.14837
+20,109,"San Antonio Nanahuatípam",18.14867,-97.16041
+20,110,"San Antonio Sinicahua",17.15026,-97.57535
+20,111,"San Antonio Tepetlapa",16.53444,-98.04944
+20,527,"Santos Reyes Pápalo",17.79159,-96.87890
+20,116,"San Bartolomé Ayautla",18.05835,-96.66154
+20,114,"San Baltazar Yatzachi el Bajo",17.22498,-96.21256
+20,115,"San Bartolo Coyotepec",16.94886,-96.69319
+20,413,"Santa María Huatulco",15.82196,-96.20591
+20,119,"San Bartolomé Yucuañe",17.21052,-97.45568
+20,120,"San Bartolomé Zoogocho",17.24569,-96.24588
+20,121,"San Bartolo Soyaltepec",17.57707,-97.31194
+20,14,"Ciudad Ixtepec",16.61672,-95.07843
+20,15,"Coatecas Altas",16.52422,-96.62867
+20,123,"San Bernardo Mixtepec",16.84244,-96.91896
+20,125,"San Carlos Yautepec",16.42230,-96.09065
+20,122,"San Bartolo Yautepec",16.42603,-95.92211
+20,528,"Santos Reyes Tepejillo",17.40689,-97.95584
+20,124,"Heroica Villa de San Blas Atempa",16.36065,-95.14105
+20,129,"San Cristóbal Suchixtlahuaca",17.72502,-97.38422
+20,206,"San Juan de los Cués",18.04339,-97.05038
+20,126,"San Cristóbal Amatlán",16.30254,-96.37910
+20,20,"Constancia del Rosario",17.04649,-97.95996
+20,127,"San Cristóbal Amoltepec",17.28556,-97.57586
+20,128,"San Cristóbal Lachirioag",17.35004,-96.17743
+20,529,"Santos Reyes Yucuná",17.77256,-98.01001
+20,131,"San Dionisio Ocotepec",16.78520,-96.30609
+20,130,"San Dionisio del Mar",16.32830,-94.72886
+20,152,"San Francisco Tlapancingo",17.48060,-98.25741
+20,153,"San Gabriel Mixtepec",16.06124,-97.06818
+20,132,"San Dionisio Ocotlán",16.75073,-96.66331
+20,135,"San Felipe Tejalápam",17.08072,-96.89982
+20,136,"San Felipe Usila",17.82006,-96.50919
+20,137,"San Francisco Cahuacuá",16.83076,-97.33998
+20,139,"San Francisco Chapulapa",17.91272,-96.71965
+20,140,"San Francisco Chindúa",17.41514,-97.31819
+20,141,"San Francisco del Mar",16.20736,-94.55264
+20,160,"San Jerónimo Silacayoapilla",17.80714,-97.87075
+20,142,"San Francisco Huehuetlán",18.20431,-96.93843
+20,143,"San Francisco Ixhuatán",16.33620,-94.47557
+20,144,"San Francisco Jaltepetongo",17.33962,-97.27813
+20,172,"San Juan Achiutla",17.34741,-97.49022
+20,145,"San Francisco Lachigoló",17.02803,-96.59541
+20,531,"Santo Tomás Mazaltepec",17.14711,-96.91558
+20,146,"San Francisco Logueche",16.37447,-96.38446
+20,147,"San Francisco Nuxaño",17.36335,-97.33697
+20,148,"San Francisco Ozolotepec",16.09819,-96.19692
+20,150,"San Francisco Telixtlahuaca",17.36695,-96.92583
+20,151,"San Francisco Teopan",17.89836,-97.57015
+20,157,"San Jacinto Amilpas",17.09347,-96.75783
+20,248,"San Mateo del Mar",16.21325,-95.03636
+20,158,"San Jacinto Tlacotepec",16.50615,-97.36409
+20,162,"San Jerónimo Taviche",16.69763,-96.57399
+20,164,"San Jorge Nuchita",17.68598,-98.09257
+20,176,"San Juan Bautista Coixtlahuaca",17.72828,-97.25611
+20,165,"San José Ayuquila",17.95138,-97.97557
+20,167,"San José del Peñasco",16.27955,-96.49206
+20,530,"Santo Tomás Jalieza",16.87539,-96.63712
+20,187,"San Juan Coatzóspam",18.06653,-96.70803
+20,171,"San José Tenango",18.16449,-96.67074
+20,188,"San Juan Colorado",16.50172,-97.90326
+20,173,"San Juan Atepec",17.47396,-96.47625
+20,174,"Ánimas Trujano",16.98871,-96.71519
+20,191,"San Juan Chicomezúchil",17.27553,-96.50340
+20,196,"San Juan Evangelista Analco",17.39945,-96.54007
+20,178,"San Juan Bautista Guelache",17.23920,-96.75069
+20,197,"San Juan Guelavía",16.96023,-96.54015
+20,180,"San Juan Bautista Lo de Soto",16.50693,-98.34858
+20,204,"San Juan Lajarcia",16.51211,-95.92069
+20,181,"San Juan Bautista Suchitepec",18.00619,-97.64183
+20,480,"Santiago Nundiche",17.33666,-97.70446
+20,182,"San Juan Bautista Tlacoatzintepec",17.87018,-96.59091
+20,183,"San Juan Bautista Tlachichilco",17.58557,-98.35128
+20,189,"San Juan Comaltepec",17.32854,-95.93793
+20,192,"San Juan Chilateca",16.82759,-96.67251
+20,193,"San Juan del Estado",17.33576,-96.77358
+20,194,"San Juan del Río",16.89692,-96.14739
+20,195,"San Juan Diuxi",17.27398,-97.38413
+20,199,"San Juan Ihualtepec",17.76780,-98.29006
+20,200,"San Juan Juquila Mixes",16.86799,-95.87877
+20,201,"San Juan Juquila Vijanos",17.33041,-96.29829
+20,202,"San Juan Lachao",16.20500,-97.12058
+20,203,"San Juan Lachigalla",16.56462,-96.54506
+20,210,"San Juan Ñumí",17.43683,-97.76369
+20,208,"San Juan Mixtepec",17.37568,-97.86605
+20,209,"San Juan Mixtepec",16.25776,-96.31934
+20,566,"San Mateo Yucutindoo",16.79167,-97.29549
+20,215,"San Juan Sayultepec",17.44863,-97.28365
+20,218,"San Juan Teita",17.07444,-97.42857
+20,284,"San Miguel Tilquiápam",16.78491,-96.56765
+20,216,"San Juan Tabaá",17.31933,-96.21846
+20,217,"San Juan Tamazola",17.11719,-97.15918
+20,219,"San Juan Teitipac",16.89025,-96.59491
+20,221,"San Juan Teposcolula",17.58681,-97.41602
+20,222,"San Juan Yaeé",17.44541,-96.27695
+20,223,"San Juan Yatzona",17.41134,-96.18261
+20,541,"Tanetze de Zaragoza",17.38394,-96.29561
+20,224,"San Juan Yucuita",17.52170,-97.26443
+20,225,"San Lorenzo",16.41775,-97.88534
+20,16,"Coicoyán de las Flores",17.21594,-98.18371
+20,226,"San Lorenzo Albarradas",16.88874,-96.26711
+20,228,"San Lorenzo Cuaunecuiltitla",18.21563,-96.91524
+20,229,"San Lorenzo Texmelúcan",16.53464,-97.17947
+20,231,"San Lucas Camotlán",16.93627,-95.69151
+20,232,"San Lucas Ojitlán",18.03459,-96.37087
+20,234,"San Lucas Zoquiápam",18.11126,-96.91796
+20,235,"San Luis Amatlán",16.47088,-96.48889
+20,236,"San Marcial Ozolotepec",16.03226,-96.40420
+20,239,"San Martín Huamelúlpam",17.39511,-97.61306
+20,240,"San Martín Itunyoso",17.22257,-97.85340
+20,241,"San Martín Lachilá",16.61167,-96.84990
+20,242,"San Martín Peras",17.37249,-98.22841
+20,243,"San Martín Tilcajete",16.88020,-96.69110
+20,244,"San Martín Toxpalan",18.11017,-97.02295
+20,249,"San Mateo Yoloxochitlán",18.14271,-96.86916
+20,525,"Santo Domingo Zanatepec",16.44050,-94.34326
+20,526,"Santos Reyes Nopala",16.08216,-97.17919
+20,245,"San Martín Zacatepec",17.81392,-98.06574
+20,269,"San Miguel el Grande",17.07382,-97.60315
+20,247,"Capulálpam de Méndez",17.31459,-96.41699
+20,250,"San Mateo Etlatongo",17.42342,-97.26022
+20,255,"San Mateo Sindihui",17.02730,-97.36785
+20,252,"San Mateo Peñasco",17.14003,-97.46546
+20,257,"San Melchor Betaza",17.24210,-96.15388
+20,258,"San Miguel Achiutla",17.30987,-97.47364
+20,259,"San Miguel Ahuehuetitlán",17.67785,-98.33368
+20,260,"San Miguel Aloápam",17.43208,-96.69676
+20,268,"San Miguel Ejutla",16.59396,-96.73326
+20,276,"San Miguel Santa Flor",17.92074,-96.80167
+20,281,"San Miguel Tecomatlán",17.37148,-97.30155
+20,274,"San Miguel Piedras",16.97819,-97.20855
+20,532,"Santo Tomás Ocotepec",17.12038,-97.77349
+20,280,"Villa Talea de Castro",17.37094,-96.22948
+20,533,"Santo Tomás Tamazulapan",16.23998,-96.59049
+20,368,"Santa Catarina Minas",16.78917,-96.61581
+20,282,"San Miguel Tenango",16.22663,-95.55699
+20,52,"Magdalena Tequisistlán",16.36662,-95.63711
+20,283,"San Miguel Tequixtepec",17.83058,-97.31323
+20,535,"San Vicente Lachixío",16.64649,-97.04081
+20,286,"San Miguel Tlacotepec",17.44668,-98.01194
+20,285,"San Miguel Tlacamama",16.44499,-98.11256
+20,288,"San Miguel Yotao",17.34675,-96.35701
+20,289,"San Nicolás",16.43296,-96.74195
+20,290,"San Nicolás Hidalgo",17.77433,-98.12216
+20,292,"San Pablo Cuatro Venados",16.97953,-96.88737
+20,380,"Santa Cruz Papalutla",16.95316,-96.58518
+20,294,"San Pablo Huitzo",17.31529,-96.86088
+20,43,"Juchitán de Zaragoza",16.41331,-94.91189
+20,295,"San Pablo Huixtepec",16.81502,-96.80361
+20,538,"Sitio de Xitlapehua",16.36866,-96.54735
+20,296,"San Pablo Macuiltianguis",17.51712,-96.52563
+20,297,"San Pablo Tijaltepec",17.00435,-97.47253
+20,304,"San Pedro Coxcaltepec Cántaros",17.53110,-97.14511
+20,299,"San Pablo Yaganiza",17.12807,-96.20490
+20,300,"San Pedro Amuzgos",16.67773,-98.08549
+20,308,"San Pedro Huilotepec",16.24422,-95.14140
+20,301,"San Pedro Apóstol",16.74280,-96.73629
+20,311,"San Pedro Jaltepetongo",17.67871,-97.03354
+20,302,"San Pedro Atoyac",16.52189,-97.96539
+20,303,"San Pedro Cajonos",17.16423,-96.26356
+20,305,"San Pedro Comitancillo",16.46181,-95.16153
+20,321,"San Pedro Nopala",17.81341,-97.56777
+20,332,"San Pedro Topiltepec",17.45717,-97.36139
+20,307,"San Pedro Huamelula",15.97706,-95.77214
+20,312,"San Pedro Jicayán",16.46446,-98.03869
+20,313,"San Pedro Jocotipac",17.74884,-97.07567
+20,314,"San Pedro Juchatengo",16.31608,-97.10776
+20,79,"Salina Cruz",16.18995,-95.21343
+20,331,"San Pedro Tidaá",17.33633,-97.38971
+20,315,"San Pedro Mártir",16.74903,-96.70535
+20,316,"San Pedro Mártir Quiechapa",16.46160,-96.25710
+20,207,"San Juan Mazatlán",17.14686,-95.44035
+20,317,"San Pedro Mártir Yucuxaco",17.45208,-97.64859
+20,356,"Santa Ana del Valle",17.01611,-96.46312
+20,319,"San Pedro Mixtepec",16.22599,-96.22429
+20,320,"San Pedro Molinos",17.10184,-97.55110
+20,322,"San Pedro Ocopetatillo",18.18509,-96.91246
+20,323,"San Pedro Ocotepec",16.97551,-95.83893
+20,325,"San Pedro Quiatoni",16.76340,-96.02769
+20,326,"San Pedro Sochiápam",17.81664,-96.63863
+20,328,"San Pedro Taviche",16.64992,-96.54415
+20,335,"San Pedro Yaneri",17.42562,-96.37317
+20,336,"San Pedro Yólox",17.63376,-96.46231
+20,339,"San Pedro y San Pablo Teposcolula",17.49361,-97.47122
+20,340,"San Pedro y San Pablo Tequixtepec",18.10062,-97.72700
+20,341,"San Pedro Yucunama",17.57915,-97.47976
+20,342,"San Raymundo Jalpan",16.98049,-96.75520
+20,343,"San Sebastián Abasolo",16.98641,-96.63912
+20,345,"San Sebastián Ixcapa",16.52929,-98.14806
+20,346,"San Sebastián Nicananduta",17.51820,-97.67173
+20,347,"San Sebastián Río Hondo",16.20204,-96.42036
+20,539,"Soledad Etla",17.15832,-96.82768
+20,211,"San Juan Ozolotepec",16.09775,-96.26861
+20,212,"San Juan Petlapa",17.48920,-96.03556
+20,213,"San Juan Quiahije",16.35531,-97.37642
+20,348,"San Sebastián Tecomaxtlahuaca",17.34749,-98.09145
+20,349,"San Sebastián Teitipac",16.94791,-96.63086
+20,540,"Villa de Tamazulápam del Progreso",17.69483,-97.57807
+20,350,"San Sebastián Tutla",17.04450,-96.67762
+20,352,"San Simón Zahuatlán",17.83689,-97.99359
+20,353,"Santa Ana",16.32854,-96.72376
+20,354,"Santa Ana Ateixtlahuaca",18.21989,-96.88876
+20,355,"Santa Ana Cuauhtémoc",17.98498,-96.80122
+20,358,"Santa Ana Tlapacoyan",16.74544,-96.86695
+20,360,"Santa Ana Zegache",16.83919,-96.73056
+20,361,"Santa Catalina Quierí",16.33558,-96.25709
+20,362,"Santa Catarina Cuixtla",16.29589,-96.64807
+20,363,"Santa Catarina Ixtepeji",17.22189,-96.58081
+20,369,"Santa Catarina Quiané",16.88010,-96.73027
+20,370,"Santa Catarina Tayata",17.34122,-97.55141
+20,381,"Santa Cruz Tacache de Mina",17.81718,-98.16643
+20,372,"Santa Catarina Yosonotú",17.00454,-97.67142
+20,373,"Santa Catarina Zapoquila",18.02518,-97.54225
+20,374,"Santa Cruz Acatepec",18.15840,-96.88247
+20,293,"San Pablo Etla",17.15507,-96.74289
+20,375,"Santa Cruz Amilpas",17.04759,-96.68452
+20,376,"Santa Cruz de Bravo",17.57231,-98.21624
+20,382,"Santa Cruz Tacahua",16.91958,-97.46309
+20,383,"Santa Cruz Tayata",17.37608,-97.57792
+20,384,"Santa Cruz Xitla",16.33805,-96.66895
+20,386,"Santa Cruz Zenzontepec",16.47056,-97.47429
+20,387,"Santa Gertrudis",16.77647,-96.78387
+20,179,"San Juan Bautista Jayacatlán",17.43201,-96.81000
+20,388,"Santa Inés del Monte",16.92234,-96.85452
+20,390,"Santa Lucía del Camino",17.06772,-96.67344
+20,408,"Santa María del Rosario",17.34285,-97.60622
+20,391,"Santa Lucía Miahuatlán",16.17965,-96.61823
+20,418,"Santa María Jalapa del Marqués",16.50895,-95.46622
+20,392,"Santa Lucía Monteverde",16.95533,-97.72133
+20,393,"Santa Lucía Ocotlán",16.72678,-96.66786
+20,394,"Santa María Alotepec",17.08487,-95.83036
+20,395,"Santa María Apazco",17.62598,-97.07940
+20,396,"Santa María la Asunción",18.10306,-96.81928
+20,397,"Heroica Ciudad de Tlaxiaco",17.23643,-97.69895
+20,398,"Ayoquezco de Aldama",16.66845,-96.88959
+20,399,"Santa María Atzompa",17.08526,-96.79269
+20,400,"Santa María Camotlán",17.86638,-97.64060
+20,402,"Santa María Cortijo",16.43487,-98.30698
+20,154,"San Ildefonso Amatlán",16.29728,-96.45767
+20,155,"San Ildefonso Sola",16.57634,-96.93880
+20,156,"San Ildefonso Villa Alta",17.37250,-96.10688
+20,403,"Santa María Coyotepec",16.97164,-96.71076
+20,419,"Santa María Jaltianguis",17.36148,-96.54355
+20,405,"Villa de Chilapa de Díaz",17.59496,-97.65032
+20,409,"Santa María del Tule",17.03041,-96.63076
+20,264,"San Miguel Chicahua",17.63147,-97.20436
+20,411,"Santa María Guelacé",16.99245,-96.61516
+20,106,"San Antonio Acutla",17.74538,-97.49958
+20,198,"San Juan Guichicovi",17.10498,-95.22541
+20,365,"Santa Catarina Lachatao",17.18801,-96.49701
+20,2,"Acatlán de Pérez Figueroa",18.45119,-96.55314
+20,6,"Asunción Nochixtlán",17.45176,-97.18435
+20,8,"Asunción Tlacolulita",16.21042,-95.76467
+20,9,"Ayotzintepec",17.72574,-96.14281
+20,10,"El Barrio de la Soledad",16.80173,-95.05367
+20,55,"Mariscala de Juárez",17.82259,-98.11998
+20,412,"Santa María Guienagati",16.78188,-95.28684
+20,414,"Santa María Huazolotitlán",16.19098,-97.92361
+20,415,"Santa María Ipalapa",16.62253,-97.99108
+20,287,"San Miguel Tulancingo",17.75231,-97.44210
+20,291,"San Pablo Coatlán",16.15374,-96.77581
+20,298,"San Pablo Villa de Mitla",16.96756,-96.31825
+20,385,"Santa Cruz Xoxocotlán",17.00975,-96.73761
+20,416,"Santa María Ixcatlán",17.84990,-97.16052
+20,420,"Santa María Lachixío",16.73681,-97.03712
+20,23,"Cuilápam de Guerrero",17.00261,-96.78706
+20,306,"San Pedro el Alto",16.02287,-96.47421
+20,310,"San Pedro Ixtlahuaca",17.05440,-96.82090
+20,421,"Santa María Mixtequilla",16.42196,-95.27448
+20,309,"San Pedro Ixcatlán",18.16621,-96.54680
+20,324,"San Pedro Pochutla",15.79002,-96.42974
+20,337,"San Pedro y San Pablo Ayutla",17.03786,-96.13731
+20,351,"San Simón Almolongas",16.41203,-96.71856
+20,425,"Santa María Pápalo",17.79762,-96.80679
+20,426,"Santa María Peñoles",17.05597,-97.07115
+20,427,"Santa María Petapa",16.89887,-95.12526
+20,428,"Santa María Quiegolani",16.30537,-96.04375
+20,432,"Santa María Temaxcalapa",17.37666,-96.16385
+20,429,"Santa María Sola",16.56682,-97.02356
+20,430,"Santa María Tataltepec",17.13651,-97.39886
+20,431,"Santa María Tecomavaca",17.95167,-97.07956
+20,21,"Cosolapa",18.58051,-96.65280
+20,175,"San Juan Bautista Atatlahuca",17.58301,-96.76534
+20,270,"San Miguel Huautla",17.75363,-97.14466
+20,433,"Santa María Temaxcaltepec",16.16792,-97.19666
+20,436,"Santa María Texcatitlán",17.71949,-97.04819
+20,442,"Santa María Yalina",17.26419,-96.28687
+20,434,"Santa María Teopoxco",18.17627,-96.97292
+20,438,"Santa María Tlalixtac",17.91660,-96.74086
+20,440,"Santa María Totolapilla",16.62542,-95.61876
+20,444,"Santa María Yolotepec",16.88363,-97.46438
+20,443,"Santa María Yavesía",17.20329,-96.41006
+20,445,"Santa María Yosoyúa",17.10832,-97.49922
+20,448,"Santa María Zaniza",16.63322,-97.34747
+20,449,"Santa María Zoquitlán",16.56154,-96.35575
+20,452,"Santiago Apóstol",16.79476,-96.72748
+20,453,"Santiago Astata",15.97540,-95.60989
+20,454,"Santiago Atitlán",17.08973,-95.92705
+20,455,"Santiago Ayuquililla",17.92011,-97.96094
+20,458,"Santiago Comaltepec",17.63613,-96.35190
+20,461,"Santiago del Río",17.43276,-98.10066
+20,462,"Santiago Huajolotitlán",17.81412,-97.67979
+20,464,"Santiago Ihuitlán Plumas",17.88057,-97.43215
+20,465,"Santiago Ixcuintepec",16.92762,-95.57899
+20,466,"Santiago Ixtayutla",16.52964,-97.69244
+20,468,"Santiago Jocotepec",17.64884,-95.98761
+20,470,"Santiago Lachiguiri",16.79530,-95.51698
+20,471,"Santiago Lalopa",17.41558,-96.24857
+20,472,"Santiago Laollaga",16.63411,-95.26290
+20,473,"Santiago Laxopa",17.19817,-96.34479
+20,474,"Santiago Llano Grande",16.48802,-98.26144
+20,475,"Santiago Matatlán",16.80431,-96.45455
+20,476,"Santiago Miltepec",17.98770,-97.72790
+20,389,"Santa Inés Yatzeche",16.80759,-96.75883
+20,478,"Santiago Nacaltepec",17.51457,-96.89453
+20,479,"Santiago Nejapilla",17.43032,-97.38418
+20,12,"Candelaria Loxicha",15.90003,-96.53733
+20,28,"Heroica Ciudad de Ejutla de Crespo",16.59767,-96.66083
+20,39,"Heroica Ciudad de Huajuapan de León",17.84730,-97.87754
+20,64,"Nejapa de Madero",16.56317,-95.99305
+20,66,"Santiago Niltepec",16.52020,-94.58427
+20,67,"Oaxaca de Juárez",17.09659,-96.72078
+20,68,"Ocotlán de Morelos",16.78469,-96.66818
+20,73,"Putla Villa de Guerrero",16.78678,-97.77985
+20,85,"San Agustín Loxicha",15.96838,-96.61201
+20,88,"San Andrés Cabecera Nueva",16.82540,-97.79507
+20,483,"Santiago Suchilquitongo",17.23158,-96.90588
+20,486,"Villa Tejúpam de la Unión",17.66466,-97.45556
+20,93,"San Andrés Lagunas",17.58978,-97.52815
+20,113,"San Baltazar Loxicha",16.04359,-96.79846
+20,498,"Santiago Yaveo",17.48791,-95.47986
+20,487,"Santiago Tenango",17.29750,-96.99831
+20,488,"Santiago Tepetlapa",17.79955,-97.39509
+20,496,"Santiago Xiacuí",17.27165,-96.39336
+20,509,"Santo Domingo de Morelos",15.84238,-96.64416
+20,557,"Unión Hidalgo",16.48755,-94.81227
+20,560,"Villa Díaz Ordaz",17.05405,-96.38129
+20,38,"Villa Hidalgo Yalálag",17.18442,-96.15459
