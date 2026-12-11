@@ -315,114 +315,115 @@ grande = zb.sort_values("mercado_t", ascending=False).iloc[0]
 gpm = denue_todo[(denue_todo.cve_ent == grande.cve_ent) & (denue_todo.cve_ddr == grande.cve_ddr)
             & denue_todo.empresa.fillna("").str.contains("PORCICOLA MEXICANO")]
 
-st.title("¿A qué zona del Sureste conviene dirigir la venta de alimento balanceado para cerdos?")
-st.markdown(
-    "**Decisión:** a qué Distrito de Desarrollo Rural (DDR) asigna la empresa su siguiente esfuerzo de ventas. "
-    "**Para quién:** la dirección comercial de una empresa de alimentos balanceados con planta en "
-    f"{PLANTA['nombre']}. **Criterio:** maximizar las ventas rentables, con un puntaje que combina cuatro "
-    "variables: **tamaño del mercado**, **crecimiento**, **competencia** y **cercanía a la planta**."
-)
 segunda = zb[zb.zona != rec.zona].iloc[0]
-comp_txt = ("no tiene fábricas de alimento registradas" if zr.fabricas == 0
-            else f"tiene {int(zr.fabricas)} fábricas de alimento competidoras")
-txt = (f"**Recomendación:** dirigir el siguiente esfuerzo de ventas al **{rec.zona}**: ≈ {fmt(zr.mercado_t)} t de "
-       f"alimento al año de mercado abierto, crece {zr.crecimiento_pct:.1f}% anual (2020–2023), {comp_txt} y queda a "
-       f"≈ {fmt(zr.km)} km de tu planta (flete ≈ ${fmt(zr.flete_mxn_t)}/t). Nunca baja del lugar "
-       f"{int(rec.peor_lugar)} en los 4 escenarios probados (año base 2025 o 2023, con 0% o 70% de mercado cautivo "
-       f"adicional en Yucatán). Segunda ruta: **{segunda.zona}**.")
-if EXCL_BASE:
-    txt += (f" Ya se excluyó la producción de los {len(EXCL_BASE)} municipios donde Grupo Porcícola Mexicano (Kekén) "
-            "tiene granjas, porque solo compran alimento de su propia fábrica.")
-st.success(txt)
 
-# ---------------------------------------------------------------- fundamentos en bullets
+
 def _lugar(n):
     return f"{int(n)}.º"
 
 
 def _concentracion(z):
-    """Participación de los 2 municipios con más producción (sin excluidos) dentro de una zona."""
+    """Producción por municipio (sin excluidos) de una zona y participación de los 2 más grandes."""
     p = (d5[(d5.cve_ent == z.cve_ent) & (d5.cve_ddr == z.cve_ddr) & ~d5.municipio.isin(EXCL_BASE)]
          .groupby("municipio").ton_en_pie.sum().sort_values(ascending=False))
     return p, (p.head(2).sum() / p.sum() if p.sum() > 0 else 0)
 
 
-rank_mercado = int((zb.mercado_t > zr.mercado_t).sum()) + 1
-lugares_rec = esc[esc.zona == rec.zona].sort_values("escenario")
-otras = zb[zb.zona != rec.zona].head(3)
-fuera = zb[zb.estado != zr.estado].sort_values("mercado_t", ascending=False).head(1)
+lugares_rec = esc[esc.zona == rec.zona].sort_values("escenario").lugar
+n_primero = int((lugares_rec == 1).sum())
 prod_rec, conc_rec = _concentracion(zr)
+prod_seg, _ = _concentracion(segunda)
 kek_t = d5[d5.municipio.isin(EXCL_BASE)].ton_en_pie.sum()
 kek_pct = kek_t / d5[d5.cve_ent == 31].ton_en_pie.sum() if len(EXCL_BASE) else 0
+yax_probable = excl_keken and "Yaxcabá" not in EXCL_BASE
 
+# ---------------------------------------------------------------- tablero ejecutivo
+st.title("Dónde vender alimento porcino en el Sureste")
+st.caption("Tablero de decisión · Dirección comercial de PROVI, planta en Emiliano Zapata Oriente, Mérida · Criterio: ventas rentables "
+           "= mercado abierto + crecimiento + poca competencia + flete bajo · Fuentes: SIAP, DENUE, REPDA, CANACAR")
+
+st.success(f"### ✅ Decisión: concentrar ventas en el **{rec.zona}** · Segunda ruta: **{segunda.zona}**")
+
+k1, k2, k3, k4 = st.columns(4)
+k1.metric("Mercado abierto", f"{fmt(zr.mercado_t)} t/año", "alimento balanceado", delta_color="off")
+k2.metric("Meta con 10% de participación", f"{fmt(zr.mercado_t * 0.10)} t/año", delta_color="off")
+k3.metric("Flete desde la planta", f"${fmt(zr.flete_mxn_t)}/t", f"≈ {fmt(zr.km)} km", delta_color="off")
+k4.metric("Solidez de la decisión", f"1.º en {n_primero} de 4", "escenarios probados", delta_color="off")
+
+
+def _veredicto(o):
+    if o.zona == rec.zona:
+        return "✅ Prioridad 1"
+    if o.zona == segunda.zona:
+        return "🟡 Segunda ruta"
+    p, _ = _concentracion(o)
+    uno = p.iloc[0] / p.sum() if p.sum() > 0 else 0
+    if uno >= 0.9:
+        return (f"⛔ {uno:.0%} en {p.index[0]}"
+                + (" (probable Kekén)" if yax_probable and p.index[0] == "Yaxcabá" else ""))
+    if o.mercado_t < zr.mercado_t * 0.25:
+        return "⛔ Mercado chico"
+    return "⛔ Flete muy caro" if o.flete_mxn_t > 3 * zr.flete_mxn_t else "⛔ Menor puntaje"
+
+
+comp = zb.head(5).copy()
+comp["Veredicto"] = comp.apply(_veredicto, axis=1)
+st.dataframe(
+    comp[["zona", "Veredicto", "mercado_t", "crecimiento_pct", "fabricas", "flete_mxn_t", "puntaje"]]
+    .rename(columns={"zona": "Zona", "mercado_t": "Mercado abierto (t/año)", "crecimiento_pct": "Crec. anual %",
+                     "fabricas": "Competidores", "flete_mxn_t": "Flete $/t", "puntaje": "Puntaje"}),
+    hide_index=True, width="stretch",
+    column_config={"Mercado abierto (t/año)": st.column_config.NumberColumn(format="%,.0f"),
+                   "Crec. anual %": st.column_config.NumberColumn(format="%.1f"),
+                   "Competidores": st.column_config.NumberColumn(format="%d"),
+                   "Flete $/t": st.column_config.NumberColumn(format="$%,.0f"),
+                   "Puntaje": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.0f")})
+
+a1, a2 = st.columns(2)
+with a1:
+    st.markdown("**▶ Acciones**")
+    st.markdown(
+        f"1. Asignar vendedores al DDR {zr.ddr}: **{', '.join(prod_rec.head(3).index)}**.\n"
+        f"2. Vender por **precio entregado**: flete ${fmt(zr.flete_mxn_t)}/t contra ≥ "
+        f"${fmt(zb[zb.zona != rec.zona].flete_mxn_t.min())}/t de cualquier otra zona.\n"
+        f"3. Abrir la ruta DDR {segunda.ddr}: **{', '.join(prod_seg.head(2).index)}**.")
+with a2:
+    st.markdown("**⚠ Riesgos**")
+    riesgos = []
+    if zr.fabricas > 0:
+        riesgos.append(f"Zona más disputada: **{int(zr.fabricas)} fábricas** competidoras.")
+    if EXCL_BASE:
+        riesgos.append(f"Kekén excluido: **{fmt(kek_t)} t** ({kek_pct:.0%} de Yucatán) en {len(EXCL_BASE)} municipios "
+                       "completos; el mercado real puede ser algo mayor.")
+    if conc_rec >= 0.5:
+        riesgos.append(f"{conc_rec:.0%} de la producción en {prod_rec.index[0]} y {prod_rec.index[1]}: validar que no "
+                       "sean integradas.")
+    if yax_probable:
+        riesgos.append("Yaxcabá (Valladolid) probablemente también es de Kekén.")
+    st.markdown("\n".join(f"- {r}" for r in riesgos))
+
+# ---------------------------------------------------------------- detalle (cerrado)
+fuera = zb[zb.estado != zr.estado].sort_values("mercado_t", ascending=False).head(1)
 b_datos = [
-    f"**Es el mercado abierto {'más grande' if rank_mercado == 1 else f'número {rank_mercado}'} del Sureste.** "
-    f"Consume ≈ {fmt(zr.mercado_t)} t de alimento al año. Con 10% de participación serían ≈ "
-    f"{fmt(zr.mercado_t * 0.10)} t al año.",
-    f"**Crecimiento:** {zr.crecimiento_pct:.1f}% anual entre 2020 y 2023 (serie estable del SIAP"
-    + (", sin los municipios de Kekén" if EXCL_BASE else "") + ").",
-    (f"**Competencia:** no hay fábricas de alimento registradas en sus {int(zr.municipios)} municipios."
-     if zr.fabricas == 0 else
-     f"**Competencia:** es alta: {int(zr.fabricas)} fábricas de alimento con ≈ {fmt(zr.empleados_competencia)} empleados"
-     + (" (sin contar tu planta ni las de Kekén, que solo alimentan sus propias granjas)." if EXCL_BASE else ".")),
-    f"**Flete:** queda a ≈ {fmt(zr.km)} km de tu planta, ≈ ${fmt(zr.flete_mxn_t)} por tonelada"
-    + (f"; llevarlo al mercado grande fuera de {zr.estado}, el {fuera.zona.iloc[0]}, cuesta ≈ "
-       f"${fmt(fuera.flete_mxn_t.iloc[0])} por tonelada."
-       if len(fuera) else "."),
-    f"**Aguanta los cambios de supuestos:** sus lugares en los 4 escenarios son "
-    f"{', '.join(_lugar(x) for x in lugares_rec.lugar)}.",
+    f"Mercado abierto: ≈ {fmt(zr.mercado_t)} t de alimento al año; crece {zr.crecimiento_pct:.1f}% anual (2020–2023).",
+    (f"Competencia: {int(zr.fabricas)} fábricas con ≈ {fmt(zr.empleados_competencia)} empleados (sin PROVI ni Kekén)."
+     if zr.fabricas else "Competencia: sin fábricas registradas."),
+    f"Flete: ≈ {fmt(zr.km)} km, ${fmt(zr.flete_mxn_t)}/t"
+    + (f"; {fuera.zona.iloc[0]} cuesta ${fmt(fuera.flete_mxn_t.iloc[0])}/t." if len(fuera) else "."),
+    f"Lugares en los 4 escenarios: {', '.join(_lugar(x) for x in lugares_rec)}.",
 ]
 if EXCL_BASE:
-    b_datos.insert(0, f"**Mercado cautivo descontado:** se quitaron {fmt(kek_t)} t de cerdo en pie ({kek_pct:.0%} de "
-                      f"Yucatán) de {len(EXCL_BASE)} municipios con granjas de Kekén según el REPDA: {', '.join(EXCL_BASE)}. "
-                      "Kopomá y Opichén también tienen títulos, pero el SIAP no les registra producción porcina.")
-
-b_otras = []
-for _, o in otras.iterrows():
-    _, conc_o = _concentracion(o)
-    linea = (f"**{o.zona}:** ≈ {fmt(o.mercado_t)} t ({o.mercado_t / zr.mercado_t:.0%} del mercado de la recomendada), "
-             f"crece {o.crecimiento_pct:.1f}% anual, {int(o.fabricas)} fábrica{'s' if o.fabricas != 1 else ''} "
-             f"competidora{'s' if o.fabricas != 1 else ''}, flete ≈ ${fmt(o.flete_mxn_t)}/t.")
-    if conc_o >= 0.8:
-        p_o, _ = _concentracion(o)
-        linea += (f" Ojo: el {p_o.iloc[0] / p_o.sum():.0%} de su producción está en un solo municipio "
-                  f"({p_o.index[0]}).")
-    b_otras.append(linea)
-
-# Yaxcabá: probable producción de Kekén registrada en otro municipio (Sotuta cae y Yaxcabá sube en 2025)
-nota_yax = ""
-if excl_keken and "Yaxcabá" not in EXCL_BASE:
+    b_datos.insert(0, f"Kekén excluido (REPDA): {', '.join(EXCL_BASE)}. Kopomá y Opichén tienen títulos sin producción "
+                      "en el SIAP.")
+if yax_probable:
     hy = hist_mun[(hist_mun.cve_ddr == 182) & (hist_mun.cve_mun.isin([104, 69]))].set_index("cve_mun")
     t25 = d5[d5.cve_ent == 31].groupby("municipio").ton_en_pie.sum()
     if {104, 69} <= set(hy.index) and {"Yaxcabá", "Sotuta"} <= set(t25.index):
-        nota_yax = (f"**Yaxcabá (DDR Valladolid) probablemente también es de Kekén.** No aparece en el REPDA a su nombre, "
-                    f"pero su producción saltó de {fmt(hy.loc[104, 't2023'])} t en 2023 a {fmt(t25['Yaxcabá'])} t en 2025, "
-                    f"mientras Sotuta, municipio vecino con granjas de Kekén, cayó de {fmt(hy.loc[69, 't2024'])} t en 2024 "
-                    f"a {fmt(t25['Sotuta'])} t en 2025. Parece la misma producción registrada en otro municipio. "
-                    "Si se excluye (barra lateral, *Excluir otros municipios*), el DDR Valladolid casi desaparece.")
-
-b_riesgo = []
-if zr.fabricas > 0:
-    b_riesgo.append(f"**Es la zona más disputada.** La ventaja de tu planta es el flete: ≈ ${fmt(zr.flete_mxn_t)}/t contra "
-                    f"≈ ${fmt(otras.flete_mxn_t.min())}/t o más en cualquier otra zona. Hay que competir con servicio y "
-                    "precio entregado, no solo con precio de lista.")
-if conc_rec >= 0.5:
-    b_riesgo.append(f"El **{conc_rec:.0%}** de la producción está en dos municipios ({prod_rec.index[0]} y "
-                    f"{prod_rec.index[1]}). Si son granjas integradas, ese mercado no está abierto.")
-b_riesgo.append("**Se excluye todo el municipio**, no solo la granja de Kekén. Si en esos municipios hay productores "
-                "independientes, el mercado real es algo mayor." if EXCL_BASE else
-                "**Mercado cautivo:** parte de la producción puede ser de integradoras con alimento propio.")
-if nota_yax:
-    b_riesgo.append(nota_yax)
-
-top_mun = prod_rec.head(3)
-with st.expander(f"¿Por qué el {rec.zona}? Los fundamentos", expanded=True):
-    st.markdown("**Lo que dicen los datos**\n" + "\n".join(f"- {x}" for x in b_datos)
-                + "\n\n**Las alternativas, comparadas**\n" + "\n".join(f"- {x}" for x in b_otras)
-                + "\n\n**Riesgos y cuidados**\n" + "\n".join(f"- {x}" for x in b_riesgo)
-                + f"\n\n**Siguiente paso:** asignar la fuerza de ventas primero al {rec.zona}, empezando por los "
-                  f"municipios con más producción abierta ({', '.join(top_mun.index)}), y abrir el {segunda.zona} "
-                  "como segunda ruta.")
+        b_datos.append(f"Yaxcabá: {fmt(hy.loc[104, 't2023'])} t (2023) → {fmt(t25['Yaxcabá'])} t (2025), mientras "
+                       f"Sotuta (Kekén) cae de {fmt(hy.loc[69, 't2024'])} t (2024) a {fmt(t25['Sotuta'])} t (2025): "
+                       "probable reasignación de producción de Kekén. Se puede excluir en la barra lateral.")
+with st.expander("Ver fundamentos y supuestos"):
+    st.markdown("\n".join(f"- {x}" for x in b_datos))
 
 # ---------------------------------------------------------------- cálculo con los controles
 d = mercado(df[df.estado.isin(estados)], ca, cautivo, excluir)
@@ -433,21 +434,18 @@ if z.empty:
     st.stop()
 top = z.iloc[0]
 
+st.divider()
+st.subheader("Simulador")
+st.caption("Cambia pesos y supuestos en la barra lateral; esto se recalcula, la decisión de arriba no.")
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Zona #1 con tus supuestos", top.ddr, f"{top.estado} · puntaje {top.puntaje:.0f}/100", delta_color="off")
-c2.metric("Mercado de la zona #1 (t/año)", fmt(top.mercado_t), f"crece {top.crecimiento_pct:.1f}% anual",
-          delta_color="off")
+c1.metric("Zona #1", top.ddr, f"puntaje {top.puntaje:.0f}/100", delta_color="off")
+c2.metric("Mercado (t/año)", fmt(top.mercado_t), f"crece {top.crecimiento_pct:.1f}%", delta_color="off")
 venta = top.mercado_t * meta / 100
-c3.metric(f"Venta potencial con {meta}% (t/año)", fmt(venta),
-          f"flete ≈ ${fmt(venta * top.flete_mxn_t / 1e6, 1)} millones/año", delta_color="off")
-c4.metric("Flete a la zona #1", f"${fmt(top.flete_mxn_t)}/t", f"≈ {fmt(top.km)} km por carretera", delta_color="off")
+c3.metric(f"Venta con {meta}% (t/año)", fmt(venta), delta_color="off")
+c4.metric("Flete", f"${fmt(top.flete_mxn_t)}/t", f"≈ {fmt(top.km)} km", delta_color="off")
 if top.zona != rec.zona:
-    fila_rec = z[z.zona == rec.zona]
-    pos = (f"queda en el lugar {int(fila_rec.lugar.iloc[0])} ({fila_rec.puntaje.iloc[0]:.1f} puntos)"
-           if len(fila_rec) else "no alcanza el tamaño mínimo")
-    st.info(f"En este escenario el primer lugar es **{top.zona}** ({top.puntaje:.1f} puntos) y {rec.zona} {pos}. "
-            "La recomendación no depende de un solo escenario: elige la zona que se mantiene arriba en los 4 "
-            "(pestaña *Sensibilidad*).")
+    st.warning(f"Con estos supuestos gana **{top.zona}**. La decisión se mantiene en {rec.zona} porque es la más "
+               "estable en los 4 escenarios (pestaña *Sensibilidad*).")
 
 t0, t1, t2, t3, t4, t5, t6 = st.tabs(["🏆 Puntaje", "🗺️ Mapa", "📈 Crecimiento", "🏭 Competencia",
                                       "⚖️ Sensibilidad", "🔎 Verificación", "📚 Fuentes y límites"])
