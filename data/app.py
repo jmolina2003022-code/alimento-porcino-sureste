@@ -18,6 +18,8 @@ DATA = Path(__file__).parent / "data"
 CSV_SIAP = DATA / "siap_cierre_pecuario_2025.csv"
 CSV_HIST = DATA / "siap_porcino_ddr_2020_2024.csv"
 CSV_DENUE = DATA / "denue_alimentos_animales_sureste.csv"
+CSV_HIST_MUN = DATA / "siap_porcino_mun_yucatan_2020_2024.csv"
+CSV_REPDA = DATA / "repda_grupo_porcicola_mexicano_yucatan.csv"
 EQUIPO = ["Juan José Molina", "Jenaro Medina", "Raúl Sandoval"]
 SURESTE = ["Yucatán", "Campeche", "Quintana Roo", "Tabasco", "Chiapas"]
 OPCIONALES = ["Veracruz", "Oaxaca"]
@@ -93,7 +95,14 @@ def cargar():
     geo = json.load(open(DATA / "municipios_sureste.geojson", encoding="utf-8"))
     hist = pd.read_csv(CSV_HIST)
     denue = pd.read_csv(CSV_DENUE).merge(duckdb.sql(SQL_MUN_DDR).df(), on=["cve_ent", "cve_mun"], how="left")
-    return df, geo, hist, denue
+    hist_mun = pd.read_csv(CSV_HIST_MUN)
+    repda = pd.read_csv(CSV_REPDA)
+    # Municipios de Yucatán con títulos de agua pecuarios o de diferentes usos de Grupo Porcícola Mexicano (REPDA),
+    # con el nombre que usa el SIAP. Algunos (p. ej. Kopomá, Opichén) no tienen producción porcina en el SIAP.
+    yuc = df[df.cve_ent == 31][["municipio"]].drop_duplicates()
+    yuc["k"] = yuc.municipio.map(_sin_acentos)
+    keken = sorted(yuc[yuc.k.isin(set(repda.municipio.map(_sin_acentos)))].municipio)
+    return df, geo, hist, denue, hist_mun, repda, keken
 
 
 def mercado(df, ca, cautivo, excluir):
@@ -101,7 +110,8 @@ def mercado(df, ca, cautivo, excluir):
     d = df.copy()
     d["alimento_total_t"] = d.ton_en_pie * ca
     d["pct_cautivo"] = d.estado.map(cautivo).fillna(0) / 100
-    d.loc[d.municipio.isin(excluir), "pct_cautivo"] = 1.0
+    d["excluido"] = d.municipio.isin(excluir)
+    d.loc[d.excluido, "pct_cautivo"] = 1.0
     d["alimento_disponible_t"] = d.alimento_total_t * (1 - d.pct_cautivo)
     return d
 
@@ -119,9 +129,18 @@ def zonas(d, hist, denue, *, ca, cautivo, base, flete, pesos, planta, excluir_pr
                "km": np.average(x.km, weights=x.ton_en_pie) if x.ton_en_pie.sum() > 0 else x.km.mean(),
            }), include_groups=False)
            .reset_index())
-    g = g.merge(hist[["cve_ent", "cve_ddr", "t2020", "t2023"]], on=["cve_ent", "cve_ddr"], how="left")
+    # Serie 2020–2023 sin los municipios excluidos (solo hay serie municipal para Yucatán).
+    h = hist[["cve_ent", "cve_ddr", "t2020", "t2023"]].copy()
+    ex = d[d.excluido & (d.cve_ent == 31)][["cve_ddr", "cve_mun"]].drop_duplicates()
+    if len(ex):
+        quita = (hist_mun.merge(ex, on=["cve_ddr", "cve_mun"]).groupby("cve_ddr")[["t2020", "t2023"]].sum()
+                 .reset_index().assign(cve_ent=31))
+        h = h.merge(quita, on=["cve_ent", "cve_ddr"], how="left", suffixes=("", "_ex")).fillna({"t2020_ex": 0, "t2023_ex": 0})
+        h["t2020"] -= h.t2020_ex
+        h["t2023"] -= h.t2023_ex
+    g = g.merge(h[["cve_ent", "cve_ddr", "t2020", "t2023"]], on=["cve_ent", "cve_ddr"], how="left")
     g["mercado_2023_t"] = g.t2023 * ca * (1 - g.estado.map(cautivo).fillna(0) / 100)
-    g["crecimiento_pct"] = ((g.t2023 / g.t2020) ** (1 / 3) - 1) * 100
+    g["crecimiento_pct"] = ((g.t2023.clip(lower=0) / g.t2020.where(g.t2020 > 0)) ** (1 / 3) - 1) * 100
     comp = denue.copy()
     comp["dist_planta"] = km_linea_recta(planta["lat"], planta["lon"], comp.lat, comp.lon)
     if excluir_propia:
@@ -165,15 +184,16 @@ def _anillos(geom):
         yield poly[0]
 
 
-def mapa(dm, geo, entidades, fabricas, planta):
+def mapa(dm, geo, entidades, fabricas, planta, excluidos=frozenset()):
     """Mapa de municipios dibujado con polígonos propios: no depende de servidores de mapas externos."""
     valor = dict(zip(dm.geo_id, dm.alimento_disponible_t))
-    grupos = {i: ([], []) for i in range(-1, len(ETIQUETAS))}
+    grupos = {i: ([], []) for i in range(-2, len(ETIQUETAS))}
     for f in geo["features"]:
         if f["properties"]["cve_ent"] not in entidades:
             continue
         v = valor.get(f["id"])
-        k = -1 if v is None or v <= 0 else next(i for i in range(len(ETIQUETAS)) if v < CORTES[i + 1])
+        k = (-2 if f["id"] in excluidos else -1 if v is None or v <= 0
+             else next(i for i in range(len(ETIQUETAS)) if v < CORTES[i + 1]))
         xs, ys = grupos[k]
         for anillo in _anillos(f["geometry"]):
             xs += [c[0] for c in anillo] + [None]
@@ -183,8 +203,8 @@ def mapa(dm, geo, entidades, fabricas, planta):
         if xs:
             fig.add_trace(go.Scatter(
                 x=xs, y=ys, fill="toself", mode="lines", line=dict(color="white", width=0.4),
-                fillcolor="#e3e3e3" if k < 0 else COLORES[k], hoverinfo="skip",
-                name="Sin producción registrada" if k < 0 else ETIQUETAS[k] + " t"))
+                fillcolor={-2: "#7d8597", -1: "#e3e3e3"}.get(k, COLORES[k] if k >= 0 else None), hoverinfo="skip",
+                name={-2: "Excluido (Kekén u otro)", -1: "Sin producción registrada"}.get(k, ETIQUETAS[k] + " t" if k >= 0 else "")))
     fig.add_trace(go.Scatter(
         x=dm.lon, y=dm.lat, mode="markers", marker=dict(size=6, opacity=0), showlegend=False,
         customdata=dm[["municipio", "estado", "ddr", "ton_en_pie", "alimento_disponible_t"]],
@@ -210,21 +230,21 @@ def mapa(dm, geo, entidades, fabricas, planta):
 
 
 # ---------------------------------------------------------------- cálculo con supuestos base
-df, geo, hist, denue = cargar()
+df, geo, hist, denue, hist_mun, repda, KEKEN = cargar()
 d5 = df[df.estado.isin(SURESTE)]
 
 
 @st.cache_data
-def escenarios(excluir_propia):
+def escenarios(excluir_propia, excl_base):
     """Ranking de zonas en 4 escenarios: año base 2025 o 2023 × 0% o 70% de mercado cautivo en Yucatán."""
     filas = []
     for base_lbl, base in BASES.items():
         for caut in (0, 70):
-            z = zonas(mercado(d5, CA_DEFAULT, {"Yucatán": caut}, []), hist, denue, ca=CA_DEFAULT,
+            z = zonas(mercado(d5, CA_DEFAULT, {"Yucatán": caut}, list(excl_base)), hist, denue, ca=CA_DEFAULT,
                       cautivo={"Yucatán": caut}, base=base, flete=FLETE_DEFAULT, pesos=PESOS_DEFAULT,
                       planta=PLANTA, excluir_propia=excluir_propia)
             for _, r in z.iterrows():
-                filas.append({"escenario": f"Base {base} · {caut}% cautivo en Yucatán", "zona": r.zona,
+                filas.append({"escenario": f"Base {base} · {caut}% cautivo adicional en Yucatán", "zona": r.zona,
                               "lugar": r.lugar, "puntaje": r.puntaje})
     e = pd.DataFrame(filas)
     resumen = (e.groupby("zona").agg(peor_lugar=("lugar", "max"), lugar_promedio=("lugar", "mean"),
@@ -245,6 +265,10 @@ with st.sidebar:
                            "20.1 × 2 ÷ 30 ≈ 1.35 MXN por t-km. Cámbienlo por su costo real.")
     excluir_propia = st.checkbox("No contar mi planta como competencia", value=True,
                                  help="Quita del conteo las fábricas del DENUE a menos de 1 km de la planta.")
+    excl_keken = st.checkbox("Excluir municipios con granjas de Kekén (REPDA)", value=True,
+                             help="Grupo Porcícola Mexicano solo compra alimento de su propia fábrica: es mercado "
+                                  "imposible de alcanzar. Se excluye toda la producción porcina de los municipios donde "
+                                  f"tiene títulos de agua pecuarios: {', '.join(KEKEN)}.")
 
     st.header("Peso de cada variable")
     st.caption("Cuánto importa cada criterio en el puntaje final (se normaliza a 100%).")
@@ -265,8 +289,10 @@ with st.sidebar:
                    help="Granja completa: incluye cerdas, sementales y lechones. Granjas mexicanas reportan 2.76 a 2.89.")
     st.caption("**Mercado cautivo:** producción de integradoras que fabrican su propio alimento o lo venden a sus aparceros.")
     cautivo = {e: st.slider(f"% cautivo en {e}", 0, 100, 0, 5, key=f"cau_{e}") for e in estados}
-    excluir = st.multiselect("Excluir municipios (solo año base 2025)",
-                             sorted(df[df.estado.isin(estados)].municipio.unique()))
+    excluir_extra = st.multiselect("Excluir otros municipios",
+                                   sorted(set(df[df.estado.isin(estados)].municipio) - set(KEKEN if excl_keken else [])),
+                                   help="En Yucatán también se descuentan de la serie 2020–2023; en otros estados solo del año 2025.")
+    excluir = list(excluir_extra) + (KEKEN if excl_keken else [])
     st.header("Meta comercial")
     meta = st.slider("Participación de mercado meta en la zona (%)", 1, 50, 10)
     minimo = st.slider("Tamaño mínimo de zona (t de alimento al año)", 0, 50_000, MIN_MERCADO, 5_000)
@@ -276,14 +302,18 @@ if not estados:
     st.stop()
 
 # ---------------------------------------------------------------- recomendación robusta
-esc, resumen = escenarios(excluir_propia)
+EXCL_BASE = tuple(KEKEN if excl_keken else [])
+denue_todo = denue
+if excl_keken:  # las plantas de Kekén solo alimentan sus propias granjas: no compiten por el mercado abierto
+    denue = denue[~denue.empresa.fillna("").str.contains("PORCICOLA MEXICANO")]
+esc, resumen = escenarios(excluir_propia, EXCL_BASE)
 rec = resumen.iloc[0]
-zb = zonas(mercado(d5, CA_DEFAULT, {}, []), hist, denue, ca=CA_DEFAULT, cautivo={}, base="2025",
+zb = zonas(mercado(d5, CA_DEFAULT, {}, list(EXCL_BASE)), hist, denue, ca=CA_DEFAULT, cautivo={}, base="2025",
            flete=FLETE_DEFAULT, pesos=PESOS_DEFAULT, planta=PLANTA, excluir_propia=excluir_propia)
 zr = zb[zb.zona == rec.zona].iloc[0]
 grande = zb.sort_values("mercado_t", ascending=False).iloc[0]
-gpm = denue[(denue.cve_ent == grande.cve_ent) & (denue.cve_ddr == grande.cve_ddr)
-            & denue.empresa.fillna("").str.contains("PORCICOLA MEXICANO")]
+gpm = denue_todo[(denue_todo.cve_ent == grande.cve_ent) & (denue_todo.cve_ddr == grande.cve_ddr)
+            & denue_todo.empresa.fillna("").str.contains("PORCICOLA MEXICANO")]
 
 st.title("¿A qué zona del Sureste conviene dirigir la venta de alimento balanceado para cerdos?")
 st.markdown(
@@ -292,26 +322,107 @@ st.markdown(
     f"{PLANTA['nombre']}. **Criterio:** maximizar las ventas rentables, con un puntaje que combina cuatro "
     "variables: **tamaño del mercado**, **crecimiento**, **competencia** y **cercanía a la planta**."
 )
-empate = ""
-z1b = zb.iloc[0]
-if z1b.zona != rec.zona and z1b.puntaje - zr.puntaje < 3:
-    empate = (f" En el escenario base, {z1b.zona} y {rec.zona} casi empatan ({z1b.puntaje:.1f} contra "
-              f"{zr.puntaje:.1f} puntos); {rec.zona} gana porque se mantiene arriba en todos los escenarios.")
-comp_txt = ("sin fábricas de alimento registradas" if zr.fabricas == 0
-            else f"con {int(zr.fabricas)} fábrica(s) de alimento registrada(s)")
-otra = ""
-if grande.zona != rec.zona:
-    otra = (f" El **{grande.zona}** es el mercado más grande (≈ {fmt(grande.mercado_t)} t), pero también el más "
-            f"competido: {int(grande.fabricas)} fábricas de alimento con ≈ {fmt(grande.empleados_competencia)} empleados"
-            + (f", {len(gpm)} de ellas de Grupo Porcícola Mexicano (Kekén)" if len(gpm) else "")
-            + ". Conviene defenderlo con los clientes actuales, no priorizar ahí el crecimiento.")
-st.success(
-    f"**Recomendación:** dirigir el siguiente esfuerzo de ventas al **{rec.zona}**: ≈ {fmt(zr.mercado_t)} t de "
-    f"alimento al año, crece {zr.crecimiento_pct:.1f}% anual (2020–2023), está {comp_txt} y queda a ≈ "
-    f"{fmt(zr.km)} km de tu planta (flete ≈ ${fmt(zr.flete_mxn_t)}/t). Es la zona más estable del análisis: "
-    f"nunca baja del lugar {int(rec.peor_lugar)} en los 4 escenarios probados (año base 2025 o 2023, con 0% o "
-    f"70% de mercado cautivo en Yucatán).{empate}{otra}"
-)
+segunda = zb[zb.zona != rec.zona].iloc[0]
+comp_txt = ("no tiene fábricas de alimento registradas" if zr.fabricas == 0
+            else f"tiene {int(zr.fabricas)} fábricas de alimento competidoras")
+txt = (f"**Recomendación:** dirigir el siguiente esfuerzo de ventas al **{rec.zona}**: ≈ {fmt(zr.mercado_t)} t de "
+       f"alimento al año de mercado abierto, crece {zr.crecimiento_pct:.1f}% anual (2020–2023), {comp_txt} y queda a "
+       f"≈ {fmt(zr.km)} km de tu planta (flete ≈ ${fmt(zr.flete_mxn_t)}/t). Nunca baja del lugar "
+       f"{int(rec.peor_lugar)} en los 4 escenarios probados (año base 2025 o 2023, con 0% o 70% de mercado cautivo "
+       f"adicional en Yucatán). Segunda ruta: **{segunda.zona}**.")
+if EXCL_BASE:
+    txt += (f" Ya se excluyó la producción de los {len(EXCL_BASE)} municipios donde Grupo Porcícola Mexicano (Kekén) "
+            "tiene granjas, porque solo compran alimento de su propia fábrica.")
+st.success(txt)
+
+# ---------------------------------------------------------------- fundamentos en bullets
+def _lugar(n):
+    return f"{int(n)}.º"
+
+
+def _concentracion(z):
+    """Participación de los 2 municipios con más producción (sin excluidos) dentro de una zona."""
+    p = (d5[(d5.cve_ent == z.cve_ent) & (d5.cve_ddr == z.cve_ddr) & ~d5.municipio.isin(EXCL_BASE)]
+         .groupby("municipio").ton_en_pie.sum().sort_values(ascending=False))
+    return p, (p.head(2).sum() / p.sum() if p.sum() > 0 else 0)
+
+
+rank_mercado = int((zb.mercado_t > zr.mercado_t).sum()) + 1
+lugares_rec = esc[esc.zona == rec.zona].sort_values("escenario")
+otras = zb[zb.zona != rec.zona].head(3)
+fuera = zb[zb.estado != zr.estado].sort_values("mercado_t", ascending=False).head(1)
+prod_rec, conc_rec = _concentracion(zr)
+kek_t = d5[d5.municipio.isin(EXCL_BASE)].ton_en_pie.sum()
+kek_pct = kek_t / d5[d5.cve_ent == 31].ton_en_pie.sum() if len(EXCL_BASE) else 0
+
+b_datos = [
+    f"**Es el mercado abierto {'más grande' if rank_mercado == 1 else f'número {rank_mercado}'} del Sureste.** "
+    f"Consume ≈ {fmt(zr.mercado_t)} t de alimento al año. Con 10% de participación serían ≈ "
+    f"{fmt(zr.mercado_t * 0.10)} t al año.",
+    f"**Crecimiento:** {zr.crecimiento_pct:.1f}% anual entre 2020 y 2023 (serie estable del SIAP"
+    + (", sin los municipios de Kekén" if EXCL_BASE else "") + ").",
+    (f"**Competencia:** no hay fábricas de alimento registradas en sus {int(zr.municipios)} municipios."
+     if zr.fabricas == 0 else
+     f"**Competencia:** es alta: {int(zr.fabricas)} fábricas de alimento con ≈ {fmt(zr.empleados_competencia)} empleados"
+     + (" (sin contar tu planta ni las de Kekén, que solo alimentan sus propias granjas)." if EXCL_BASE else ".")),
+    f"**Flete:** queda a ≈ {fmt(zr.km)} km de tu planta, ≈ ${fmt(zr.flete_mxn_t)} por tonelada"
+    + (f"; llevarlo al mercado grande fuera de {zr.estado}, el {fuera.zona.iloc[0]}, cuesta ≈ "
+       f"${fmt(fuera.flete_mxn_t.iloc[0])} por tonelada."
+       if len(fuera) else "."),
+    f"**Aguanta los cambios de supuestos:** sus lugares en los 4 escenarios son "
+    f"{', '.join(_lugar(x) for x in lugares_rec.lugar)}.",
+]
+if EXCL_BASE:
+    b_datos.insert(0, f"**Mercado cautivo descontado:** se quitaron {fmt(kek_t)} t de cerdo en pie ({kek_pct:.0%} de "
+                      f"Yucatán) de {len(EXCL_BASE)} municipios con granjas de Kekén según el REPDA: {', '.join(EXCL_BASE)}. "
+                      "Kopomá y Opichén también tienen títulos, pero el SIAP no les registra producción porcina.")
+
+b_otras = []
+for _, o in otras.iterrows():
+    _, conc_o = _concentracion(o)
+    linea = (f"**{o.zona}:** ≈ {fmt(o.mercado_t)} t ({o.mercado_t / zr.mercado_t:.0%} del mercado de la recomendada), "
+             f"crece {o.crecimiento_pct:.1f}% anual, {int(o.fabricas)} fábrica{'s' if o.fabricas != 1 else ''} "
+             f"competidora{'s' if o.fabricas != 1 else ''}, flete ≈ ${fmt(o.flete_mxn_t)}/t.")
+    if conc_o >= 0.8:
+        p_o, _ = _concentracion(o)
+        linea += (f" Ojo: el {p_o.iloc[0] / p_o.sum():.0%} de su producción está en un solo municipio "
+                  f"({p_o.index[0]}).")
+    b_otras.append(linea)
+
+# Yaxcabá: probable producción de Kekén registrada en otro municipio (Sotuta cae y Yaxcabá sube en 2025)
+nota_yax = ""
+if excl_keken and "Yaxcabá" not in EXCL_BASE:
+    hy = hist_mun[(hist_mun.cve_ddr == 182) & (hist_mun.cve_mun.isin([104, 69]))].set_index("cve_mun")
+    t25 = d5[d5.cve_ent == 31].groupby("municipio").ton_en_pie.sum()
+    if {104, 69} <= set(hy.index) and {"Yaxcabá", "Sotuta"} <= set(t25.index):
+        nota_yax = (f"**Yaxcabá (DDR Valladolid) probablemente también es de Kekén.** No aparece en el REPDA a su nombre, "
+                    f"pero su producción saltó de {fmt(hy.loc[104, 't2023'])} t en 2023 a {fmt(t25['Yaxcabá'])} t en 2025, "
+                    f"mientras Sotuta, municipio vecino con granjas de Kekén, cayó de {fmt(hy.loc[69, 't2024'])} t en 2024 "
+                    f"a {fmt(t25['Sotuta'])} t en 2025. Parece la misma producción registrada en otro municipio. "
+                    "Si se excluye (barra lateral, *Excluir otros municipios*), el DDR Valladolid casi desaparece.")
+
+b_riesgo = []
+if zr.fabricas > 0:
+    b_riesgo.append(f"**Es la zona más disputada.** La ventaja de tu planta es el flete: ≈ ${fmt(zr.flete_mxn_t)}/t contra "
+                    f"≈ ${fmt(otras.flete_mxn_t.min())}/t o más en cualquier otra zona. Hay que competir con servicio y "
+                    "precio entregado, no solo con precio de lista.")
+if conc_rec >= 0.5:
+    b_riesgo.append(f"El **{conc_rec:.0%}** de la producción está en dos municipios ({prod_rec.index[0]} y "
+                    f"{prod_rec.index[1]}). Si son granjas integradas, ese mercado no está abierto.")
+b_riesgo.append("**Se excluye todo el municipio**, no solo la granja de Kekén. Si en esos municipios hay productores "
+                "independientes, el mercado real es algo mayor." if EXCL_BASE else
+                "**Mercado cautivo:** parte de la producción puede ser de integradoras con alimento propio.")
+if nota_yax:
+    b_riesgo.append(nota_yax)
+
+top_mun = prod_rec.head(3)
+with st.expander(f"¿Por qué el {rec.zona}? Los fundamentos", expanded=True):
+    st.markdown("**Lo que dicen los datos**\n" + "\n".join(f"- {x}" for x in b_datos)
+                + "\n\n**Las alternativas, comparadas**\n" + "\n".join(f"- {x}" for x in b_otras)
+                + "\n\n**Riesgos y cuidados**\n" + "\n".join(f"- {x}" for x in b_riesgo)
+                + f"\n\n**Siguiente paso:** asignar la fuerza de ventas primero al {rec.zona}, empezando por los "
+                  f"municipios con más producción abierta ({', '.join(top_mun.index)}), y abrir el {segunda.zona} "
+                  "como segunda ruta.")
 
 # ---------------------------------------------------------------- cálculo con los controles
 d = mercado(df[df.estado.isin(estados)], ca, cautivo, excluir)
@@ -370,7 +481,7 @@ with t1:
     dm = (d.groupby(["geo_id", "estado", "municipio"], as_index=False)
             .agg(ddr=("ddr", lambda x: ", ".join(sorted(set(x)))), ton_en_pie=("ton_en_pie", "sum"),
                  alimento_disponible_t=("alimento_disponible_t", "sum"), lat=("lat", "first"), lon=("lon", "first")))
-    st.plotly_chart(mapa(dm, geo, set(d.cve_ent), denue, planta), width="stretch")
+    st.plotly_chart(mapa(dm, geo, set(d.cve_ent), denue_todo, planta, frozenset(d[d.excluido].geo_id)), width="stretch")
 
 with t2:
     st.markdown("**Producción de cerdo en pie por estado, 2020–2025 (t).** Los saltos de 2024 (Yucatán) y 2025 "
@@ -400,7 +511,7 @@ with t2:
 with t3:
     st.markdown("Fábricas de **alimentos para animales** (SCIAN 311110) registradas en el DENUE del INEGI. "
                 "Incluyen alimento para cerdos, aves y ganado, así que miden la competencia en general.")
-    fb = denue[denue.cve_ent.isin(set(d.cve_ent))].copy()
+    fb = denue_todo[denue_todo.cve_ent.isin(set(d.cve_ent))].copy()
     fb["dist_planta_km"] = km_linea_recta(planta["lat"], planta["lon"], fb.lat, fb.lon)
     cerca = fb[fb.dist_planta_km <= 1]
     if len(cerca) and not excluir_propia:
@@ -417,8 +528,9 @@ with t3:
     n_gpm = fb.empresa.fillna("").str.contains("PORCICOLA MEXICANO").sum()
     if n_gpm:
         st.info(f"El DENUE registra **{n_gpm} plantas de alimento de Grupo Porcícola Mexicano (Kekén)** en Yucatán. "
-                "Es evidencia de que parte de la producción porcina del estado se alimenta con alimento propio: "
-                "mercado cautivo que no se le puede vender.")
+                "Solo alimentan las granjas de Kekén, así que "
+                + ("**no se cuentan como competencia** y sus granjas se excluyen del mercado (casilla de la barra lateral)."
+                   if excl_keken else "son mercado cautivo que no se le puede vender."))
 
 with t4:
     st.markdown("**¿La recomendación aguanta si cambian los supuestos?** Lugar de cada zona en los 4 escenarios "
@@ -469,6 +581,16 @@ JOIN read_csv('{P(CSV_SIAP)}', encoding='latin-1') s
   ON s.Cveestado = h.cve_ent AND s.Cveddr = h.cve_ddr
  AND s.Nomespecie = 'Porcino' AND s.Nomproducto = 'Ganado en Pie'
 WHERE h.ddr IN ('Tuxtla Gutiérrez', 'Mérida', 'Valladolid') GROUP BY ALL""",
+        "6. Granjas de Kekén: títulos de agua por municipio (REPDA)": f"""
+SELECT municipio, COUNT(*) AS titulos, ROUND(SUM(volumen_m3_anio)) AS m3_anio
+FROM read_csv('{P(CSV_REPDA)}') GROUP BY 1 ORDER BY 3 DESC""",
+        "7. Sotuta y Yaxcabá, 2023 → 2025 (¿producción reasignada?)": f"""
+SELECT m.cve_mun, s.Nommunicipio AS municipio, m.t2023, m.t2024, ROUND(s.Volumen, 1) AS t2025
+FROM read_csv('{P(CSV_HIST_MUN)}') m
+JOIN read_csv('{P(CSV_SIAP)}', encoding='latin-1') s
+  ON s.Cveestado = 31 AND s.Cvempio = m.cve_mun AND s.Cveddr = m.cve_ddr
+ AND s.Nomespecie = 'Porcino' AND s.Nomproducto = 'Ganado en Pie'
+WHERE m.cve_mun IN (69, 104)""",
     }
     for titulo, sql in consultas.items():
         with st.expander(titulo):
@@ -489,6 +611,10 @@ with t6:
   Los empleados se estiman con el punto medio de cada rango.
 - **Flete.** {FLETE_DEFAULT} MXN por tonelada-km, a partir del costo de 20.1 MXN por km de tractocamión que reporta
   CANACAR para 2025, con 30 t por viaje y regreso vacío. Distancia por carretera ≈ línea recta × {FACTOR_CARRETERA}.
+- **Granjas de Kekén.** Registro Público de Derechos de Agua (REPDA) de CONAGUA, corte del 16 de noviembre de 2026:
+  21 títulos de uso pecuario o de diferentes usos de Grupo Porcícola Mexicano, ubicados por municipio con la búsqueda
+  avanzada por tipo de aprovechamiento (subterráneos). En `data/repda_grupo_porcicola_mexicano_yucatan.csv`.
+  Kopomá y Opichén tienen títulos, pero el SIAP no les registra producción porcina.
 - **Planta:** Proveedora de Alimentos Avepecuarios (PROVI), coordenadas de su registro en el DENUE (colonia Emiliano Zapata Oriente, Mérida).
 - **Límites municipales:** INEGI/CONABIO 2023 (versión GeoJSON de PhantomInsights/mexico-geojson, licencia MIT).
 - **Conversión alimenticia:** {CA_DEFAULT} kg de alimento por kg de cerdo vendido (granjas mexicanas: 2.76 a 2.89, BM Editores).
@@ -504,8 +630,9 @@ with t6:
 Crecimiento, competencia y cercanía se califican de 0 a 100 entre las zonas; el puntaje final es el promedio ponderado.
 
 **Límites que pueden cambiar la recomendación**
-1. **Mercado cautivo.** El SIAP no separa la producción integrada. El DENUE confirma plantas de alimento de Grupo
-   Porcícola Mexicano en Yucatán, pero no cuánto producen. La pestaña *Sensibilidad* prueba 0% y 70%.
+1. **Mercado cautivo.** Se excluye toda la producción de los municipios donde Kekén tiene títulos de agua (REPDA). Es
+   una aproximación: en esos municipios puede haber productores independientes, y Kekén puede tener granjas
+   registradas en otro municipio (p. ej. Yaxcabá). La pestaña *Sensibilidad* prueba además 70% cautivo adicional.
 2. **Saltos en la serie del SIAP.** Yucatán sube 46% en 2024, y Tuxtla Gutiérrez pasa de 8 mil a 56 mil t en 2025.
    Son cambios de registro; por eso se ofrece el año base 2023 y el crecimiento se mide 2020–2023.
 3. **La competencia se mide donde está la fábrica**, no hasta dónde reparte. Una planta de Mérida también vende en Valladolid.

@@ -97,3 +97,18 @@ WHERE empresa LIKE '%AVEPECUARIOS%';
 
 -- Cifra 14. Flete: costo por t-km = 20.1 MXN/km (CANACAR 2025) × 2 (regreso vacío) / 30 t ≈ 1.34 → se usa 1.35
 SELECT ROUND(20.1 * 2 / 30, 2) AS mxn_por_t_km;
+
+-- ============ EXCLUSIÓN DE GRANJAS DE KEKÉN (REPDA) ============
+
+-- Cifra 16. Producción porcina 2025 de los municipios de Yucatán con títulos de agua de Grupo Porcícola Mexicano:
+--           83,423 t de cerdo en pie, 27% de Yucatán (11 municipios con producción en el SIAP)
+WITH kek AS (SELECT DISTINCT strip_accents(lower(municipio)) AS k FROM read_csv('data/repda_grupo_porcicola_mexicano_yucatan.csv'))
+SELECT COUNT(DISTINCT Nommunicipio) AS municipios, ROUND(SUM(Volumen)) AS ton_en_pie,
+       ROUND(100 * SUM(Volumen) / (SELECT SUM(Volumen) FROM cerdo_pie WHERE Cveestado = 31), 1) AS pct_yucatan
+FROM cerdo_pie WHERE Cveestado = 31 AND strip_accents(lower(Nommunicipio)) IN (SELECT k FROM kek);
+
+-- Cifra 17. Mercado abierto del DDR Mérida sin los municipios de Kekén: ≈ 458,149 t de alimento al año (× 2.8)
+WITH kek AS (SELECT DISTINCT strip_accents(lower(municipio)) AS k FROM read_csv('data/repda_grupo_porcicola_mexicano_yucatan.csv'))
+SELECT Nomddr, ROUND(SUM(Volumen)) AS ton_en_pie_abierta, ROUND(SUM(Volumen) * 2.8) AS alimento_t
+FROM cerdo_pie WHERE Cveestado = 31 AND strip_accents(lower(Nommunicipio)) NOT IN (SELECT k FROM kek)
+GROUP BY 1 ORDER BY 2 DESC;
