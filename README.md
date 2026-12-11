@@ -11,10 +11,12 @@ Emiliano Zapata Oriente, Mérida (PROVI)?
 crecimiento, competencia y cercanía a la planta (flete). Los pesos se ajustan en la app.
 
 ## Recomendación
-Dirigir el siguiente esfuerzo de ventas al **DDR Valladolid (Yucatán)**: ≈ 144,554 t de alimento al año, crece 6.1%
-anual (2020–2023), no tiene fábricas de alimento registradas y está a ≈ 121 km de la planta (flete ≈ $164/t). Nunca
-baja del 2.º lugar en los 4 escenarios probados. El DDR Mérida es el mercado más grande, pero el más competido
-(18 fábricas sin contar la planta propia, 4 de ellas de Grupo Porcícola Mexicano) y casi empata con Valladolid en el escenario base: conviene defenderlo, no priorizar ahí el crecimiento.
+Concentrar la fuerza de ventas en el **DDR Mérida (Yucatán)** y abrir el **DDR Ticul** como segunda ruta. Antes se
+excluye el mercado imposible de alcanzar: la producción de los 11 municipios donde Grupo Porcícola Mexicano (Kekén)
+tiene granjas según el REPDA de CONAGUA (83,423 t de cerdo en pie, 27% de Yucatán), porque solo compran alimento de
+su propia fábrica. Con eso, el DDR Mérida es el mercado abierto más grande del Sureste (≈ 458 mil t de alimento al
+año), con el flete más barato (≈ $71/t), aunque también el más competido (14 fábricas sin contar a PROVI ni a Kekén).
+Queda 1.º en 3 de los 4 escenarios probados y 2.º en el otro.
 
 ## Archivos
 | Archivo | Qué es |
@@ -26,6 +28,8 @@ baja del 2.º lugar en los 4 escenarios probados. El DDR Mérida es el mercado m
 | `data/centroides_municipios.csv` | Un punto por municipio, para el mapa |
 | `data/siap_porcino_ddr_2020_2024.csv` | Producción porcina 2020–2024 por DDR (suma de los cierres municipales del SIAP) |
 | `data/denue_alimentos_animales_sureste.csv` | Fábricas de alimento para animales del DENUE (SCIAN 311110), sin datos personales |
+| `data/siap_porcino_mun_yucatan_2020_2024.csv` | Producción porcina 2020–2024 por municipio de Yucatán (SIAP) |
+| `data/repda_grupo_porcicola_mexicano_yucatan.csv` | Títulos de agua de Grupo Porcícola Mexicano por municipio (REPDA, CONAGUA) |
 | `.streamlit/config.toml` | Tema claro de la app |
 | `consultas_verificacion.sql` | Las consultas que comprueban cada cifra |
 | `GUIA_PRESENTACION.md` | Guion de 7 minutos y preguntas probables |
@@ -36,6 +40,7 @@ baja del 2.º lugar en los 4 escenarios probados. El DDR Mérida es el mercado m
 - Límites municipales: INEGI/CONABIO 2023, versión GeoJSON de https://github.com/PhantomInsights/mexico-geojson (MIT).
 - Cierres pecuarios 2020–2024 del mismo portal del SIAP (crecimiento).
 - DENUE del INEGI, descarga masiva del sector 31-33 (10 de diciembre de 2026), clase 311110 (competencia).
+- REPDA de CONAGUA (corte 16 de noviembre de 2026): títulos de Grupo Porcícola Mexicano ubicados por municipio.
 - Flete: 20.1 MXN por km de tractocamión (CANACAR, 2025), 30 t por viaje y regreso vacío ≈ 1.35 MXN por t-km.
 - Conversión alimenticia de granja completa de 2.76 a 2.89 en granjas mexicanas: BM Editores,
   *Administración eficiente y rentable de una empresa porcina*.
