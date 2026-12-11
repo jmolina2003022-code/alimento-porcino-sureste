@@ -1,0 +1,100 @@
+cve_ent,cve_mun,municipio,personal,lat,lon,fecha_alta,empresa,empleados_estimados
+4,2,Campeche,0 a 5 personas,19.4841,-89.99492,2024-11,,3
+4,2,Campeche,0 a 5 personas,19.85039,-90.52916,2024-11,,3
+4,9,Escárcega,0 a 5 personas,18.61968,-90.7466,2019-11,,3
+7,108,Villaflores,0 a 5 personas,16.42341,-93.43504,2024-11,,3
+7,12,Berriozábal,51 a 100 personas,16.74439,-93.31641,2019-04,ALIMENTOS BALANCEADOS DEL SUR SA DE CV,75
+7,48,Juárez,0 a 5 personas,17.60362,-93.18594,2024-11,,3
+7,48,Juárez,11 a 30 personas,17.6021,-93.1813,2014-12,,20
+7,48,Juárez,11 a 30 personas,17.61379,-93.19792,2010-07,,20
+7,51,Mapastepec,0 a 5 personas,15.43187,-92.90638,2024-11,,3
+7,51,Mapastepec,0 a 5 personas,15.42911,-92.90734,2024-11,,3
+7,108,Villaflores,0 a 5 personas,16.23699,-93.2659,2010-07,,3
+7,61,Ocozocoautla de Espinosa,101 a 250 personas,16.77104,-93.38798,2010-07,GRUPO AVIMARCA SA DE CV,175
+7,12,Berriozábal,11 a 30 personas,16.76067,-93.29152,2019-04,,20
+7,61,Ocozocoautla de Espinosa,51 a 100 personas,16.75851,-93.37348,2010-07,GRUPO AVIMARCA SA DE CV,75
+7,108,Villaflores,51 a 100 personas,16.285,-93.28889,2010-07,BUENAVENTURA GRUPO PECUARIO SA DE CV,75
+7,51,Mapastepec,51 a 100 personas,15.38329,-92.90002,2023-11,RANCHO SANDI SPR DE RL,75
+7,46,Jiquipilas,0 a 5 personas,16.68587,-93.64082,2014-12,,3
+20,23,Cuilápam de Guerrero,0 a 5 personas,16.9843,-96.7793,2024-11,,3
+20,145,San Francisco Lachigoló,6 a 10 personas,17.03258,-96.608,2019-11,,8
+20,44,Loma Bonita,6 a 10 personas,18.09132,-95.87529,2024-11,,8
+20,57,Matías Romero Avendaño,0 a 5 personas,17.14153,-95.06632,2019-11,,3
+20,390,Santa Lucía del Camino,0 a 5 personas,17.07055,-96.70257,2025-04,,3
+20,555,Trinidad Zaachila,6 a 10 personas,16.93468,-96.77539,2023-11,,8
+20,565,Villa de Zaachila,0 a 5 personas,16.95614,-96.74918,2019-11,,3
+20,402,Santa María Cortijo,0 a 5 personas,16.45346,-98.28557,2010-07,,3
+23,5,Benito Juárez,0 a 5 personas,21.18066,-86.85462,2024-11,,3
+27,8,Huimanguillo,11 a 30 personas,17.77333,-93.41584,2010-07,,20
+27,4,Centro,31 a 50 personas,17.98153,-93.15838,2023-11,,40
+30,207,Tres Valles,51 a 100 personas,18.35753,-96.2621,2016-01,BACHOCO SA DE CV,75
+30,44,Córdoba,31 a 50 personas,18.88867,-96.94348,2024-11,,40
+30,105,Medellín de Bravo,0 a 5 personas,19.07041,-96.16141,2024-11,,3
+30,192,Vega de Alatorre,0 a 5 personas,20.03032,-96.6463,2024-11,,3
+30,90,Jamapa,0 a 5 personas,19.03339,-96.24446,2024-11,,3
+30,65,Emiliano Zapata,6 a 10 personas,19.48052,-96.79466,2010-07,,8
+30,90,Jamapa,0 a 5 personas,19.04125,-96.24132,2024-11,,3
+30,143,Santiago Tuxtla,0 a 5 personas,18.46762,-95.30064,2024-11,,3
+30,53,Cuitláhuac,11 a 30 personas,18.76146,-96.47903,2020-11,,20
+30,9,Alto Lucero de Gutiérrez Barrios,6 a 10 personas,19.63044,-96.73591,2010-07,,8
+30,118,Orizaba,101 a 250 personas,18.83441,-97.09141,2010-07,ALBAOSA SA DE CV,175
+30,193,Veracruz,0 a 5 personas,19.16928,-96.23097,2025-04,,3
+30,44,Córdoba,31 a 50 personas,18.90037,-96.94509,2024-11,,40
+30,49,Cotaxtla,0 a 5 personas,18.83575,-96.39748,2010-07,,3
+30,142,San Juan Evangelista,31 a 50 personas,17.81207,-95.22422,2019-11,,40
+30,39,Coatzacoalcos,11 a 30 personas,18.14047,-94.41875,2026-04,,20
+30,59,Chinameca,101 a 250 personas,18.0089,-94.69274,2010-07,CAMPI ALIMENTOS SA DE CV,175
+30,108,Minatitlán,0 a 5 personas,17.99464,-94.5673,2024-11,,3
+30,53,Cuitláhuac,0 a 5 personas,18.81613,-96.72186,2014-12,,3
+30,144,Sayula de Alemán,11 a 30 personas,17.84202,-94.93871,2019-11,,20
+30,32,Catemaco,0 a 5 personas,18.42395,-95.11962,2010-07,,3
+30,123,Pánuco,0 a 5 personas,22.056,-98.18557,2019-11,,3
+30,192,Vega de Alatorre,31 a 50 personas,20.0136,-96.626,2014-12,,40
+30,9,Alto Lucero de Gutiérrez Barrios,6 a 10 personas,19.76901,-96.44277,2010-07,,8
+30,109,Misantla,11 a 30 personas,19.94227,-96.84417,2024-11,,20
+30,189,Tuxpan,0 a 5 personas,20.96227,-97.40054,2024-11,,3
+30,14,Amatlán de los Reyes,6 a 10 personas,18.86409,-96.8936,2024-11,,8
+30,44,Córdoba,101 a 250 personas,18.90132,-96.97506,2010-07,GRUPO PECUARIO SAN ANTONIO SA DE CV,175
+30,105,Medellín de Bravo,51 a 100 personas,19.01681,-96.13373,2014-12,GRUPO PECUARIO SAN ANTONIO SA DE CV,75
+30,108,Minatitlán,101 a 250 personas,17.99684,-94.57116,2012-06,HARINAS DE MINATITLAN SA DE CV,175
+30,193,Veracruz,0 a 5 personas,19.14629,-96.15881,2024-11,,3
+30,35,Citlaltépetl,0 a 5 personas,21.33674,-97.88222,2024-11,,3
+30,77,Isla,0 a 5 personas,18.03327,-95.52811,2014-12,,3
+30,65,Emiliano Zapata,11 a 30 personas,19.45047,-96.86475,2020-04,,20
+30,82,Ixhuatlán del Sureste,51 a 100 personas,18.04631,-94.34287,2024-05,BACHOCO SA DE CV,75
+30,128,Perote,51 a 100 personas,19.51617,-97.33222,2014-12,GRANJAS CARROLL DE MEXICO,75
+30,100,Manlio Fabio Altamirano,31 a 50 personas,19.10679,-96.32518,2019-04,,40
+30,174,Tierra Blanca,51 a 100 personas,18.63309,-96.42276,2014-12,CORRALES DE ENGORDA DE TIERRA BLANCA SA DE CV,75
+30,91,Jesús Carranza,6 a 10 personas,17.53323,-95.10039,2019-04,,8
+30,14,Amatlán de los Reyes,0 a 5 personas,18.86323,-96.90073,2019-11,,3
+30,193,Veracruz,31 a 50 personas,19.1683,-96.1202,2020-11,,40
+30,91,Jesús Carranza,11 a 30 personas,17.52276,-95.08636,2025-04,,20
+30,11,Alvarado,101 a 250 personas,18.67062,-95.55111,2023-11,RANCHO SANTA RITA SAPI DE CV,175
+30,28,Boca del Río,31 a 50 personas,19.15288,-96.10762,2014-12,,40
+30,189,Tuxpan,0 a 5 personas,20.9664,-97.39995,2024-11,,3
+30,109,Misantla,0 a 5 personas,19.9349,-96.85002,2014-12,,3
+30,79,Ixhuacán de los Reyes,0 a 5 personas,19.35617,-97.11667,2024-11,,3
+30,109,Misantla,0 a 5 personas,19.93844,-96.84909,2024-11,,3
+30,176,Tlacojalpan,0 a 5 personas,18.23164,-95.94879,2024-11,,3
+30,193,Veracruz,0 a 5 personas,19.17426,-96.17566,2024-11,,3
+31,50,Mérida,11 a 30 personas,20.93999,-89.69674,2017-03,,20
+31,50,Mérida,101 a 250 personas,20.93461,-89.67632,2014-12,ALIMENTOS BALANCEADOS LORGAM SA DE CV,175
+31,50,Mérida,51 a 100 personas,20.92389,-89.67115,2019-04,MYN DISTRIBUIDORA SA,75
+31,50,Mérida,11 a 30 personas,20.98937,-89.61317,2019-04,,20
+31,101,Umán,51 a 100 personas,20.88944,-89.75086,2019-11,AVIPRODUCTOS SANJOR SA DE CV,75
+31,50,Mérida,0 a 5 personas,21.02331,-89.56304,2014-12,,3
+31,50,Mérida,101 a 250 personas,20.93468,-89.67573,2017-03,CAMPI ALIMENTOS SA DE CV,175
+31,53,Muna,51 a 100 personas,20.54243,-89.70815,2019-04,FORRAJES Y GRANOS AGROPECUARIOS DE YUCATAN SA DE CV,75
+31,38,Hunucmá,51 a 100 personas,20.98642,-89.81513,2025-04,GRUPO PORCICOLA MEXICANO SA DE CV,75
+31,50,Mérida,101 a 250 personas,20.98891,-89.61516,2010-07,GRUPO PORCICOLA MEXICANO SA DE CV,175
+31,50,Mérida,0 a 5 personas,21.00152,-89.61629,2020-11,,3
+31,101,Umán,51 a 100 personas,20.89019,-89.74102,2014-12,MALTA TEXO DE MEXICO SA DE CV,75
+31,96,Tizimín,0 a 5 personas,21.154,-88.16203,2010-07,,3
+31,101,Umán,51 a 100 personas,20.84457,-89.77766,2019-04,GRUPO PORCICOLA MEXICANO SA DE CV,75
+31,101,Umán,11 a 30 personas,20.90833,-89.74322,2010-07,,20
+31,50,Mérida,101 a 250 personas,20.96219,-89.69365,2014-12,FORRAJE Y ALIMENTOS DEL MAYAB SA DE CV,175
+31,4,Baca,31 a 50 personas,21.09633,-89.3682,2024-05,,40
+31,101,Umán,101 a 250 personas,20.8926,-89.74113,2026-04,GRUPO PORCICOLA MEXICANO SA DE CV,175
+31,101,Umán,11 a 30 personas,20.90183,-89.77022,2025-04,,20
+31,50,Mérida,51 a 100 personas,20.98229,-89.57222,2010-07,PROVEEDORA DE ALIMENTOS AVEPECUARIOS SA,75
+31,20,Chicxulub Pueblo,0 a 5 personas,21.12845,-89.51986,2019-11,,3
