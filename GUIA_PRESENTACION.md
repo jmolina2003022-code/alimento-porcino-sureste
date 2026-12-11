@@ -55,6 +55,10 @@ Reparto sugerido: unos 2 minutos y 20 segundos por integrante, pero **los tres d
 - **Mercado cautivo.** Parte de Yucatán es de integradoras con alimento propio; el DENUE lo confirma con las 4 plantas
   de Kekén. El SIAP no dice cuánto. **Valladolid nunca baja del 2.º lugar aunque pongamos 70% cautivo.** Ojo: en
   Valladolid están Yaxcabá y Cantamayec, municipios con mucha producción que podrían ser granjas integradas.
+- **El riesgo más importante de Valladolid:** el 94% de su producción está en dos municipios, Yaxcabá y Cantamayec.
+  Por su volumen son granjas grandes. Si son de una integradora o de sus aparceros, ese mercado no está abierto y a
+  Valladolid le quedarían ≈ 8 mil t. **Plan B: DDR Ticul** (≈ 143 mil t, a 95 km). Por eso el primer paso es
+  validarlo con 2 o 3 visitas o llamadas a productores de esos municipios.
 - **Saltos en el SIAP.** Yucatán sube 46% en 2024 y Chiapas se multiplica en 2025. Son cambios de registro; por eso
   ofrecemos el año base 2023 y medimos el crecimiento 2020–2023.
 - **La competencia se mide donde está la fábrica**, no hasta dónde reparte. Las fábricas de Mérida también venden en Valladolid.
@@ -85,6 +89,11 @@ equivale a decidir solo por tamaño e ignorar la competencia y el flete, que es 
 **¿Por qué crecimiento 2020–2023 y no hasta 2025?**
 Porque en 2024 y 2025 hay saltos de registro: municipios que pasan de decenas a miles de toneladas en un año. Eso no
 es crecimiento; la pestaña Crecimiento lo muestra.
+
+**¿Y si las granjas de Yaxcabá y Cantamayec son de Kekén?**
+Es nuestro riesgo número uno y lo decimos en la app. No hay una fuente pública que diga de quién son. Si son
+integradas, Valladolid se queda con ≈ 8 mil t y el plan B es Ticul. Por eso la recomendación incluye un paso de
+validación en campo antes de mover vendedores.
 
 **¿De dónde sale el flete?**
 CANACAR reporta 20.1 pesos por km de tractocamión en 2025. Con 30 t por viaje y regreso vacío salen ≈ 1.35 pesos por
