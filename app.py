@@ -313,6 +313,64 @@ st.success(
     f"70% de mercado cautivo en Yucatán).{empate}{otra}"
 )
 
+# ---------------------------------------------------------------- fundamentos en bullets
+def _lugar(n):
+    return f"{int(n)}.º"
+
+
+prod_rec = (d5[(d5.cve_ent == zr.cve_ent) & (d5.cve_ddr == zr.cve_ddr)]
+            .groupby("municipio").ton_en_pie.sum().sort_values(ascending=False))
+top2 = prod_rec.head(2)
+pct_top2 = top2.sum() / prod_rec.sum()
+sin_top2 = zonas(mercado(d5, CA_DEFAULT, {}, list(top2.index)), hist, denue, ca=CA_DEFAULT, cautivo={}, base="2025",
+                 flete=FLETE_DEFAULT, pesos=PESOS_DEFAULT, planta=PLANTA, excluir_propia=excluir_propia, minimo=0)
+resto_rec = sin_top2[sin_top2.zona == rec.zona].mercado_t.sum()
+plan_b = sin_top2[~sin_top2.zona.isin([rec.zona, grande.zona])].iloc[0]
+lugares_rec = esc[esc.zona == rec.zona].sort_values("escenario")
+lejana = zb[zb.estado != zr.estado].sort_values("mercado_t", ascending=False).iloc[0]
+rank_mercado = int((zb.mercado_t > zr.mercado_t).sum()) + 1
+crec_estado = zb[zb.estado == zr.estado].sort_values("crecimiento_pct", ascending=False)
+salto = hist[(hist.cve_ent == lejana.cve_ent) & (hist.cve_ddr == lejana.cve_ddr)]
+hb = hist[(hist.cve_ent == plan_b.cve_ent) & (hist.cve_ddr == plan_b.cve_ddr)]
+aviso_b = (f"; ojo: su producción también saltó de {fmt(hb.t2023.iloc[0])} t en 2023 a {fmt(plan_b.ton_en_pie_2025)} t "
+           "en 2025, así que con año base 2023 su mercado es menor" if len(hb) and plan_b.ton_en_pie_2025 > 1.5 * hb.t2023.iloc[0] else "")
+
+with st.expander(f"¿Por qué el {rec.zona}? Los fundamentos", expanded=True):
+    st.markdown(f"""
+**Lo que dicen los datos**
+- **Tiene tamaño suficiente.** Consume ≈ {fmt(zr.mercado_t)} t de alimento al año; es el {_lugar(rank_mercado)} mercado
+  del Sureste. Con 10% de participación serían ≈ {fmt(zr.mercado_t * 0.10)} t al año de venta nueva.
+- **Es el que más crece en {zr.estado}.** Su producción creció {zr.crecimiento_pct:.1f}% anual entre 2020 y 2023
+  (serie estable del SIAP), contra {grande.crecimiento_pct:.1f}% del {grande.zona}.
+- **No hay competencia local.** El DENUE no registra fábricas de alimento en sus {int(zr.municipios)} municipios con
+  producción porcina; en el {grande.zona} hay {int(grande.fabricas)} (sin contar tu planta), {len(gpm)} de ellas de
+  Grupo Porcícola Mexicano (Kekén).
+- **El flete es manejable.** Queda a ≈ {fmt(zr.km)} km de tu planta, ≈ ${fmt(zr.flete_mxn_t)} por tonelada. El mercado
+  grande fuera de {zr.estado}, el {lejana.zona}, está a ≈ {fmt(lejana.km)} km: ≈ ${fmt(lejana.flete_mxn_t)} por tonelada,
+  {lejana.flete_mxn_t / zr.flete_mxn_t:.0f} veces más.
+- **Aguanta los cambios de supuestos.** Sus lugares en los 4 escenarios: {", ".join(_lugar(x) for x in lugares_rec.lugar)}.
+  Ninguna otra zona se mantiene así de arriba.
+
+**Por qué no las otras**
+- **{grande.zona}:** es el mercado más grande y casi empata en el escenario base, pero es el más competido y llega a caer
+  al {_lugar(resumen.set_index('zona').peor_lugar.get(grande.zona, 0))} lugar cuando el 70% de {zr.estado} es cautivo.
+  Ahí conviene **defender** a los clientes actuales, no invertir el crecimiento.
+- **{lejana.zona}:** su producción saltó de {fmt(salto.t2024.iloc[0]) if len(salto) else '—'} t en 2024 a
+  {fmt(lejana.ton_en_pie_2025)} t en 2025, lo que parece un cambio de registro más que crecimiento real, y el flete
+  es muy caro.
+
+**El riesgo que hay que validar antes de invertir**
+- El **{pct_top2:.0%}** de la producción del {rec.zona} está en dos municipios: **{top2.index[0]}** ({fmt(top2.iloc[0])} t)
+  y **{top2.index[1]}** ({fmt(top2.iloc[1])} t). Por su volumen son granjas grandes; si pertenecen a una integradora o a sus aparceros,
+  compran el alimento de la integradora y ese mercado no está abierto.
+- Sin esos dos municipios, al {rec.zona} le quedarían ≈ {fmt(resto_rec)} t de mercado. En ese caso el siguiente
+  candidato es el **{plan_b.zona}** (≈ {fmt(plan_b.mercado_t)} t, ≈ {fmt(plan_b.km)} km de tu planta){aviso_b}.
+
+**Siguiente paso:** antes de mover vendedores o rutas, confirmar con 2 o 3 visitas o llamadas a productores de
+{top2.index[0]} y {top2.index[1]} si compran alimento a terceros. Si sí, se arranca en el {rec.zona}; si no, el plan B
+es el {plan_b.zona}.
+""")
+
 # ---------------------------------------------------------------- cálculo con los controles
 d = mercado(df[df.estado.isin(estados)], ca, cautivo, excluir)
 z = zonas(d, hist, denue, ca=ca, cautivo=cautivo, base=base, flete=flete, pesos=pesos, planta=planta,
